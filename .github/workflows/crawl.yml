@@ -32,22 +32,16 @@ jobs:
           else
             echo "skipped=false" >> "$GITHUB_OUTPUT"
           fi
-      # 라이브 브랜치는 일반 커밋 누적 (감사 로그) — force-push 단일 커밋 아님 (002 C8)
-      - name: live 브랜치 커밋
+      # 결과를 main 브랜치에 커밋 → crawler 리포 Pages가 latest.json을 서빙한다
+      # (raw.githubusercontent는 브랜치 404 캐시 문제로 폐기 — 002 C8의 커밋 누적 허용)
+      - name: live/latest.json 커밋 (main)
         if: steps.crawl.outputs.skipped != 'true'
         run: |
           test -s /tmp/live.json
           git config user.name "unistbusinfo-bot"
           git config user.email "actions@users.noreply.github.com"
-          if git ls-remote --exit-code --heads origin live > /dev/null 2>&1; then
-            git fetch origin live --depth 1
-            git checkout -B live origin/live
-          else
-            git checkout --orphan live
-            git rm -rf --cached . > /dev/null 2>&1 || true
-          fi
           mkdir -p live
           cp /tmp/live.json live/latest.json
           git add live/latest.json
           git commit -m "snapshot: $(TZ=Asia/Seoul date '+%F %T %Z')"
-          git push origin live
+          git push origin main
