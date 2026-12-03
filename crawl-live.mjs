@@ -11,6 +11,9 @@
  * 2. ITS 서버는 DNS 라운드로빈 중 해외(러너)에서 차단되는 IP가 있다 — curl --resolve로
  *    검증된 IP를 고정한다 (IP가 바뀌면 PINNED_IP를 갱신)
  * 3. 재시도 3회, 실패 시 비정상 종료 → 워크플로우가 push를 생략해 직전 스냅샷이 유지된다
+ * 4. ITS 수집 실패 시 공공데이터포털 TAGO 버스도착정보 API로 폴백한다 (TAGO_API_KEY 필요,
+ *    apis.data.go.kr — 해외 러너 도달 확인됨). TAGO에는 기점대기(bopStat) 정보가 없으므로
+ *    폴백 스냅샷의 기점 노선은 클라이언트가 시간표로 폴백한다. 결과에 source: "tago" 표기.
  *
  * 데이터 규칙 출처: unistbusinfo.github.io 리포 specs/changes/001--initial-implementation/data/its-api-notes.md
  * - 도착 예측: routeStationService.getRouteStationList, record.bnodeId = 정류장 서비스 ID
@@ -49,6 +52,96 @@ export function kstMinutesOfDay(date = new Date()) {
 /** 운행시간 여부 (테스트용 export) */
 export function inServiceWindow(minutes) {
   return minutes >= WINDOW_START_MIN && minutes <= WINDOW_END_MIN;
+}
+
+// ── TAGO 폴백 (공공데이터포털 국토교통부_(TAGO)_버스도착정보) ──────────────
+const TAGO_ENDPOINT =
+  "https://apis.data.go.kr/1613000/ArvlInfoInqireService/getSttnAcctoArvlPrearngeInfoList";
+const TAGO_CITY_CODE = "260"; // 울산광역시
+
+/** ITS 정류장 서비스 ID → TAGO nodeId (규칙: 196000000 + serviceId) */
+export function tagoNodeId(serviceId) {
+  return 196000000 + Number(serviceId);
+}
+
+/** TAGO arrmsg1 문구 → 남은 초. 파싱 불가 문구는 null ("곧 도착" 등은 근사치) */
+export function parseArrmsg(text) {
+  const t = String(text ?? "").trim();
+  if (!t) return null;
+  let m = /^(\d+)분(\d+)초$/.exec(t);
+  if (m) return Number(m[1]) * 60 + Number(m[2]);
+  m = /^(\d+)분$/.exec(t);
+  if (m) return Number(m[1]) * 60;
+  m = /^(\d+)초$/.exec(t);
+  if (m) return Number(m[1]);
+  if (t.includes("곧 도착")) return 30;
+  if (t.includes("출발대기")) return 30;
+  if (t.includes("전 정류지")) return 60;
+  return null;
+}
+
+/** TAGO 도착 아이템 → live.json 정규화 행 (테스트용 export) */
+export function normalizeTagoItem(item) {
+  if (!item || typeof item !== "object") return null;
+  const pick = (...keys) => {
+    for (const k of keys) {
+      if (item[k] !== undefined && item[k] !== null && item[k] !== "") return item[k];
+    }
+    return undefined;
+  };
+  const routeId = String(pick("routeId", "routeid", "ROUTEID") ?? "");
+  const brtNo = String(pick("routeNo", "routeno", "routenm", "ROUTENM") ?? "").replace(/\D.*$/, "").trim() || String(pick("routeNo", "routeno") ?? "").trim();
+  if (!routeId || !brtNo) return null;
+  if (!ROUTE_IDS.has(routeId)) return null; // 대상 외 노선
+
+  const msg = String(pick("arrmsg1", "arrmsg2") ?? "").trim();
+  if (!msg || msg.includes("운행종료")) {
+    return { routeId, brtNo, state: "end-of-service", operating: false };
+  }
+  const sec = parseArrmsg(msg);
+  if (sec === null) return null; // 파싱 불가 문구 — 안전하게 스킵
+  const row = { routeId, brtNo, state: "approaching", operating: true, remainSec: Math.max(0, sec) };
+  if (msg.includes("출발대기")) row.originDeparture = null; // TAGO엔 기점대기 시각 없음
+  return row;
+}
+
+/** TAGO 단일 정류장 도착예측 조회 (curl GET, 재시도 2회) */
+async function fetchTagoArrivals(serviceId) {
+  const key = process.env.TAGO_API_KEY ?? "";
+  if (!key) throw new Error("TAGO_API_KEY 미설정 — 폴백 불가");
+  const url =
+    `${TAGO_ENDPOINT}?serviceKey=${encodeURIComponent(key)}` +
+    `&cityCode=${TAGO_CITY_CODE}&nodeId=${tagoNodeId(serviceId)}&_type=json&numOfRows=30`;
+  let lastError = null;
+  for (let attempt = 1; attempt <= 2; attempt++) {
+    try {
+      const stdout = await new Promise((resolve, reject) => {
+        execFile("curl", ["-s", url, "--max-time", "30", "-H", `User-Agent: ${UA}`],
+          { timeout: 35_000, maxBuffer: 10 * 1024 * 1024 },
+          (error, stdout) => (error ? reject(error) : resolve(stdout)));
+      });
+      if (!stdout.trim()) throw new Error("TAGO 빈 응답");
+      const json = JSON.parse(stdout);
+      const header = json.response?.header;
+      if (!header || header.resultCode !== "00") {
+        throw new Error(`TAGO resultCode ${header?.resultCode} (${header?.resultMsg ?? ""})`);
+      }
+      const items = json.response?.body?.items?.item;
+      return Array.isArray(items) ? items : items ? [items] : [];
+    } catch (error) {
+      lastError = error;
+      if (attempt < 2) await new Promise((r) => setTimeout(r, 2000));
+    }
+  }
+  throw new Error(`TAGO 정류장 ${serviceId} 조회 실패: ${String(lastError)}`);
+}
+
+/** TAGO 아이템 → 정규화 (routeId 필터 + shape) */
+function tagoNormalizeStop(serviceId, items) {
+  const normalized = items
+    .map(normalizeTagoItem)
+    .filter((r) => r !== null);
+  return normalized;
 }
 
 const PINNED_IP = "210.97.27.9";
@@ -136,6 +229,32 @@ export function normalizeRow(row) {
   return { routeId, brtNo, state: "end-of-service", operating: false };
 }
 
+/** ITS 경로 — 6정류장 순회 수집 (기존 로직) */
+async function collectFromIts() {
+  const arrivals = {};
+  for (const serviceId of STOPS) {
+    const rows = await fetchArrivals(serviceId);
+    const normalized = rows
+      .map(normalizeRow)
+      .filter((r) => r !== null && ROUTE_IDS.has(r.routeId));
+    arrivals[String(serviceId)] = normalized;
+    // 정류장 간 300ms 완화 — 연속 POST 버스트 완화
+    await new Promise((r) => setTimeout(r, 300));
+  }
+  return arrivals;
+}
+
+/** TAGO 경로 — ITS 실패 시 폴백 (bopStat 부재: 기점 노선은 클라이언트가 시간표 폴백) */
+async function collectFromTago() {
+  const arrivals = {};
+  for (const serviceId of STOPS) {
+    const items = await fetchTagoArrivals(serviceId);
+    arrivals[String(serviceId)] = tagoNormalizeStop(items);
+    await new Promise((r) => setTimeout(r, 300));
+  }
+  return arrivals;
+}
+
 async function main() {
   // 1. 운행시간 외 스킵 (002 C9) — 성공 종료로 간주 (워크플로우가 push를 시도하지 않음)
   const nowMin = kstMinutesOfDay(new Date());
@@ -147,23 +266,24 @@ async function main() {
   }
 
   const outPath = process.argv[2] ?? "live.json";
-  const arrivals = {};
-  let rowCount = 0;
 
-  for (const serviceId of STOPS) {
-    const rows = await fetchArrivals(serviceId);
-    const normalized = rows
-      .map(normalizeRow)
-      .filter((r) => r !== null && ROUTE_IDS.has(r.routeId));
-    arrivals[String(serviceId)] = normalized;
-    rowCount += normalized.length;
-    // 정류장 간 300ms 완화 — 연속 POST 버스트 완화
-    await new Promise((r) => setTimeout(r, 300));
+  // 1차: ITS (품질 최고 — bopStat·remainSec). 실패 시 2차: TAGO 폴백 (규칙 4).
+  let arrivals;
+  let source = "its";
+  try {
+    arrivals = await collectFromIts();
+    console.log("✓ ITS 수집 성공");
+  } catch (itsError) {
+    console.error(`ITS 수집 실패 → TAGO 폴백: ${itsError instanceof Error ? itsError.message : itsError}`);
+    arrivals = await collectFromTago();
+    source = "tago";
   }
+  let rowCount = 0;
+  for (const arr of Object.values(arrivals)) rowCount += arr.length;
 
   // fetchedAt: KST ISO 8601 (+09:00) — 클라이언트가 본문 기준으로 신선도를 판정한다
   const fetchedAt = new Date(Date.now() + 9 * 3600 * 1000).toISOString().replace("Z", "+09:00");
-  const live = { fetchedAt, arrivals };
+  const live = { fetchedAt, source, arrivals };
 
   // 내보내기 전 자가 검증 — 실패 시 기록하지 않고 비정상 종료 (워크플로우가 push 생략)
   if (!/^\d{4}-\d{2}-\d{2}T/.test(live.fetchedAt)) throw new Error("fetchedAt 형식 오류");

@@ -58,3 +58,31 @@ test("kstMinutesOfDay — KST 투영", () => {
   // 2026-12-04 15:30 UTC = 2026-12-05 00:30 KST
   assert.equal(Math.round(kstMinutesOfDay(new Date("2026-12-04T15:30:00Z"))), 30);
 });
+
+test("parseArrmsg — TAGO 문구 파싱", async () => {
+  const { parseArrmsg } = await import("../crawl-live.mjs");
+  assert.equal(parseArrmsg("12분1초"), 721);
+  assert.equal(parseArrmsg("12분"), 720);
+  assert.equal(parseArrmsg("45초"), 45);
+  assert.equal(parseArrmsg("곧 도착"), 30);
+  assert.equal(parseArrmsg("출발대기"), 30);
+  assert.equal(parseArrmsg("전 정류지 출발"), 60);
+  assert.equal(parseArrmsg("운행종료"), null);
+  assert.equal(parseArrmsg(""), null);
+});
+
+test("normalizeTagoItem — TAGO 아이템 정규화", async () => {
+  const { normalizeTagoItem } = await import("../crawl-live.mjs");
+  const row = normalizeTagoItem({
+    routeId: 196000422, routeno: "513", arrmsg1: "전 정류지 출발",
+  });
+  assert.equal(row.state, "approaching");
+  assert.equal(row.remainSec, 60);
+  assert.equal(row.operating, true);
+
+  const end = normalizeTagoItem({ routeId: "195000178", routeno: "713", arrmsg1: "운행종료" });
+  assert.equal(end.state, "end-of-service");
+
+  // 대상 외 노선 (TAGO routeId가 우리 목록에 없음)
+  assert.equal(normalizeTagoItem({ routeId: "999999999", routeno: "999", arrmsg1: "12분" }), null);
+});
