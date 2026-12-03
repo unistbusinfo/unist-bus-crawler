@@ -24,7 +24,7 @@ ITS API 함정 상세는
 ## 개발
 
 ```bash
-node --test test/            # 유닛 테스트 (Node 내장 러너, 의존성 없음)
+node --test "test/*.test.mjs"            # 유닛 테스트 (Node 내장 러너, 의존성 없음)
 node crawl-live.mjs /tmp/live.json   # 수동 실행 (운행시간이 아니면 스킵됨)
 ```
 
