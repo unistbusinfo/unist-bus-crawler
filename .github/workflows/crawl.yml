@@ -1,0 +1,45 @@
+# 라이브 크롤 — 5분 주기 (운행시간 외에는 스크립트가 자체 스킵 — 002 C9)
+name: crawl-live
+on:
+  schedule:
+    # 매 5분, 정각 피크 회피를 위해 분 2부터
+    - cron: "2-59/5 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: crawl-live
+  cancel-in-progress: true
+
+jobs:
+  crawl:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      # pnpm install 없이 의존성 없는 Node 스크립트만 실행 — 실행 시간 최소화
+      # (운행시간 외에는 스크립트가 즉시 종료 — push 단계가 실행되지 않음)
+      - name: ITS 도착예측 수집 (운행시간 외 스킵)
+        run: node crawl-live.mjs /tmp/live.json
+      # 라이브 브랜치는 일반 커밋 누적 (감사 로그) — force-push 단일 커밋 아님 (002 C8)
+      - name: live 브랜치 커밋
+        run: |
+          test -s /tmp/live.json
+          git config user.name "unistbusinfo-bot"
+          git config user.email "actions@users.noreply.github.com"
+          if git ls-remote --exit-code --heads origin live > /dev/null 2>&1; then
+            git fetch origin live --depth 1
+            git checkout -B live origin/live
+          else
+            git checkout --orphan live
+            git rm -rf --cached . > /dev/null 2>&1 || true
+          fi
+          mkdir -p live
+          cp /tmp/live.json live/live.json
+          git add live/live.json
+          git commit -m "snapshot: $(TZ=Asia/Seoul date '+%F %T %Z')"
+          git push origin live
