@@ -47,7 +47,7 @@ jobs:
             git rm -rf --cached . > /dev/null 2>&1 || true
           fi
           mkdir -p live
-          cp /tmp/live.json live/live.json
-          git add live/live.json
+          cp /tmp/live.json live/latest.json
+          git add live/latest.json
           git commit -m "snapshot: $(TZ=Asia/Seoul date '+%F %T %Z')"
           git push origin live
