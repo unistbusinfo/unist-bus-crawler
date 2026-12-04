@@ -1,11 +1,9 @@
 # 라이브 크롤 — 5분 주기 (운행시간 외에는 스크립트가 자체 스킵 — 002 C9)
 name: crawl-live
 on:
-  schedule:
-    # 매 5분 — GitHub 등록 지연 관찰용 백업 트리거 (주 트리거는 GCP Cloud Scheduler의
-    # repository_dispatch: 외부 트리거라 스케줄러 지연·드롭을 우회한다)
-    - cron: "*/5 * * * *"
   workflow_dispatch:
+  # 주 트리거: GCP Cloud Scheduler가 repository_dispatch(crawl)를 5분 주기로 발행
+  # (GitHub schedule은 등록 지연·부하 시 드롭 실측 — upptime 글 참조)
   repository_dispatch:
     types: [crawl]
 
