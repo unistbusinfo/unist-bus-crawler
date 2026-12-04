@@ -57,7 +57,7 @@ export function inServiceWindow(minutes) {
 // ── TAGO 폴백 (공공데이터포털 국토교통부_(TAGO)_버스도착정보) ──────────────
 const TAGO_ENDPOINT =
   "https://apis.data.go.kr/1613000/ArvlInfoInqireService/getSttnAcctoArvlPrearngeInfoList";
-const TAGO_CITY_CODE = "260"; // 울산광역시
+const TAGO_CITY_CODE = "26"; // 울산광역시 (구 앱 ULSAN_CITYCODE와 일치 — 260/261은 0건 실측)
 
 /** ITS 정류장 서비스 ID → TAGO nodeId (실측: "USB" + 196000000 + serviceId) */
 export function tagoNodeId(serviceId) {
@@ -317,6 +317,7 @@ const isEntrypoint = process.argv[1] && import.meta.url === pathToFileURL(proces
 if (isEntrypoint) {
   main().catch((error) => {
     console.error("✗ crawl-live 실패:", error instanceof Error ? error.message : error);
+    if (error instanceof Error && error.stack) console.error(error.stack);
     process.exit(1);
   });
 }

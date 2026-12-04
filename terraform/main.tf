@@ -1,15 +1,13 @@
-# crawler 리포의 GitHub Actions 시크릿 관리
+# crawler 리포의 GitHub Actions 시크릿 관리 + Cloud Scheduler 잡 codify
 #
-# TAGO 버스도착정보 API (공공데이터포털) 서비스키를 본 리포의 TAGO_API_KEY
-# 시크릿으로 등록한다. crawl-live.mjs가 ITS 차단 시 이 키로 폴백 수집한다.
-#
-# Cloud Scheduler (google provider)는 GCP Cloud Scheduler 잡을 codify한다:
-# 5분 주기로 crawler 리포에 repository_dispatch(crawl)를 발행해 크롤을 유발한다.
-# (GitHub schedule은 신규 리포 등록 지연·부하 시 드롭 실측 — 002 후속, upptime 글 참조)
+# - TAGO 버스도착정보 API (공공데이터포털) 서비스키 → 본 리포 TAGO_API_KEY 시크릿
+#   (crawl-live.mjs가 ITS 차단 시 이 키로 폴백 수집)
+# - Cloud Scheduler 잡 → 5분 주기 repository_dispatch(crawl) 발행
+#   (GitHub schedule은 신규 리포 등록 지연·부하 시 드롭 실측 — upptime 글 참조)
 #
 # 사용법:
 #   terraform init && terraform apply
-#   (github_pat·github_token·tago_api_key는 terraform.tfvars에서 주입 — 커밋 금지)
+#   (github_token·tago_api_key는 terraform.tfvars에서 주입 — 커밋 금지)
 
 terraform {
   required_version = ">= 1.6"
@@ -43,13 +41,7 @@ variable "tago_api_key" {
 }
 
 variable "github_token" {
-  description = "GitHub 토큰 — org admin + repo admin:write 스코프 (시크릿 쓰기용)"
-  type        = string
-  sensitive   = true
-}
-
-variable "github_pat" {
-  description = "GitHub fine-grained PAT — crawler 리포 한정, Contents RW (Scheduler dispatch 헤더용)"
+  description = "GitHub 토큰 — org admin + repo admin:write 스코프 (시크릿 쓰기 + Scheduler dispatch 헤더용)"
   type        = string
   sensitive   = true
 }
@@ -91,7 +83,7 @@ resource "google_cloud_scheduler_job" "crawl_live_dispatch" {
 
     headers = {
       "Accept"               = "application/vnd.github+json"
-      "Authorization"        = "Bearer ${var.github_pat}"
+      "Authorization"        = "Bearer ${var.github_token}"
       "Content-Type"         = "application/json"
       "X-GitHub-Api-Version" = "2022-11-28"
     }
