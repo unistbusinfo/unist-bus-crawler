@@ -106,3 +106,59 @@ test("normalizeTagoItem — arrtime 필드·USB routeId 정규화", async () => 
     remainSec: 835, remainStops: 10,
   });
 });
+
+// ── 정류장 단위 결함 격리 (005 T1·T2) ──────────────────────────────────
+
+test("collectPerStop — 1정류장 실패는 공란 슬롯으로 흡수한다 (005 T1)", async () => {
+  const { collectPerStop } = await import("../crawl-live.mjs");
+  const fetchOne = async (stop) => {
+    if (stop === 40230) throw new Error("TAGO resultCode 30");
+    return [{ routeId: "195000178", state: "end-of-service" }];
+  };
+  const { arrivals, okStops, failedStops } = await collectPerStop([40233, 40230, 40234], fetchOne, { settleMs: 0 });
+  assert.deepEqual(arrivals["40233"], [{ routeId: "195000178", state: "end-of-service" }]);
+  assert.deepEqual(arrivals["40230"], []);
+  assert.deepEqual(arrivals["40234"], [{ routeId: "195000178", state: "end-of-service" }]);
+  assert.deepEqual(okStops, ["40233", "40234"]);
+  assert.deepEqual(failedStops, ["40230"]);
+});
+
+test("collectPerStop — 전 정류장 실패면 okStops가 비어 호출자가 경로 실패를 판단한다 (005 T2)", async () => {
+  const { collectPerStop } = await import("../crawl-live.mjs");
+  const fetchOne = async () => {
+    throw new Error("연결 실패");
+  };
+  const { okStops, failedStops } = await collectPerStop([40233, 40234], fetchOne, { settleMs: 0 });
+  assert.deepEqual(okStops, []);
+  assert.deepEqual(failedStops, ["40233", "40234"]);
+});
+
+test("collectPerStop — deadline 도달 시 남은 정류장을 시도하지 않는다", async () => {
+  const { collectPerStop } = await import("../crawl-live.mjs");
+  let t = 0;
+  const now = () => t; // 가짜 시계 — 결정론적 마감 판정
+  const fetchOne = async () => {
+    t += 60;
+    return [];
+  };
+  const { okStops, failedStops } = await collectPerStop([1, 2, 3, 4], fetchOne, { settleMs: 0, deadlineMs: 100, now });
+  // stop1(0→60) · stop2(60→120) 시도, stop3 직전 120≥100 → 중단
+  assert.deepEqual(okStops, ["1", "2"]);
+  assert.deepEqual(failedStops, []);
+});
+
+test("collectPerStop — 응답 성공에 행이 0개여도 실패로 세지 않는다", async () => {
+  const { collectPerStop } = await import("../crawl-live.mjs");
+  const { okStops, failedStops } = await collectPerStop([40233], async () => [], { settleMs: 0 });
+  assert.deepEqual(okStops, ["40233"]);
+  assert.deepEqual(failedStops, []);
+});
+
+test("buildLiveSnapshot — 실패 정류장이 있을 때만 partialStops를 기록한다 (005 T1)", async () => {
+  const { buildLiveSnapshot } = await import("../crawl-live.mjs");
+  const clean = buildLiveSnapshot("2026-12-04T11:50:00+09:00", "its", { "40233": [] }, []);
+  assert.deepEqual(Object.keys(clean), ["fetchedAt", "source", "arrivals"]);
+
+  const partial = buildLiveSnapshot("2026-12-04T11:50:00+09:00", "tago", { "40230": [] }, ["40230"]);
+  assert.deepEqual(partial.partialStops, ["40230"]);
+});

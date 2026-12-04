@@ -14,6 +14,9 @@
  * 4. ITS 수집 실패 시 공공데이터포털 TAGO 버스도착정보 API로 폴백한다 (TAGO_API_KEY 필요,
  *    apis.data.go.kr — 해외 러너 도달 확인됨). TAGO에는 기점대기(bopStat) 정보가 없으므로
  *    폴백 스냅샷의 기점 노선은 클라이언트가 시간표로 폴백한다. 결과에 source: "tago" 표기.
+ * 5. 정류장 단위 결함 격리 (005 T1) — 1정류장 실패는 그 슬롯을 공란으로 두고 계속 수집해
+ *    partialStops에 기록한다. ITS 경로 전체 실패 시에만 TAGO 폴백하고, TAGO 경로 전체
+ *    실패는 런 실패로 커밋을 생략한다 (005 T2 — 빈 스냅샷 커밋 금지).
  *
  * 데이터 규칙 출처: unistbusinfo.github.io 리포 specs/changes/001--initial-implementation/data/its-api-notes.md
  * - 도착 예측: routeStationService.getRouteStationList, record.bnodeId = 정류장 서비스 ID
@@ -159,6 +162,8 @@ function tagoNormalizeStop(items) {
 const PINNED_IP = "210.97.27.9";
 const TIMEOUT_MS = 45_000; // ITS 간헐 30초 지연 대응 — 길게 잡는다
 const RETRIES = 3;
+/** 경로(ITS/TAGO)별 마감시한 — 다음 dispatch(5분, cancel-in-progress) 안에 종료 보장 (005 T1) */
+const PATH_DEADLINE_MS = 150_000;
 
 /** curl로 ITS POST — 차단 IP 회피 pinning, 빈 응답 시 DNS 원래 이름으로 재시도 */
 function curlPost(body) {
@@ -241,30 +246,67 @@ export function normalizeRow(row) {
   return { routeId, brtNo, state: "end-of-service", operating: false };
 }
 
-/** ITS 경로 — 6정류장 순회 수집 (기존 로직) */
-async function collectFromIts() {
+/**
+ * 정류장 단위 결함 격리 수집 (005 T1).
+ * 1정류장 실패는 해당 슬롯을 공란([])으로 두고 계속 진행한다 — 연쇄 실패가 스냅샷
+ * 누락으로 이어지지 않게 한다. deadlineMs를 넘기면 남은 정류장을 시도하지 않는다.
+ * 성공 응답에 행이 0개인 것(운행 종료 직전 등)은 실패로 세지 않는다.
+ * 호출자는 okStops가 비면 예외를 던져 경로 폴백(ITS→TAGO)·런 실패(TAGO)를 결정한다 (T2).
+ */
+export async function collectPerStop(stops, fetchOne, { settleMs = 300, deadlineMs = Infinity, now = Date.now } = {}) {
   const arrivals = {};
-  for (const serviceId of STOPS) {
-    const rows = await fetchArrivals(serviceId);
-    const normalized = rows
-      .map(normalizeRow)
-      .filter((r) => r !== null && ROUTE_IDS.has(r.routeId));
-    arrivals[String(serviceId)] = normalized;
-    // 정류장 간 300ms 완화 — 연속 POST 버스트 완화
-    await new Promise((r) => setTimeout(r, 300));
+  const okStops = [];
+  const failedStops = [];
+  const start = now();
+  for (const stop of stops) {
+    if (now() - start >= deadlineMs) {
+      console.error(`마감시한 ${deadlineMs}ms 도달 — 남은 정류장 미시도`);
+      break;
+    }
+    try {
+      arrivals[String(stop)] = await fetchOne(stop);
+      okStops.push(String(stop));
+    } catch (error) {
+      console.error(`정류장 ${stop} 수집 실패 — 공란으로 진행: ${error instanceof Error ? error.message : error}`);
+      arrivals[String(stop)] = [];
+      failedStops.push(String(stop));
+    }
+    if (settleMs > 0) await new Promise((r) => setTimeout(r, settleMs));
   }
-  return arrivals;
+  return { arrivals, okStops, failedStops };
 }
 
-/** TAGO 경로 — ITS 실패 시 폴백 (bopStat 부재: 기점 노선은 클라이언트가 시간표 폴백) */
+/** 스냅샷 조립 — 수집 실패 정류장이 있을 때만 partialStops를 기록한다 (005 T1, 감사용) */
+export function buildLiveSnapshot(fetchedAt, source, arrivals, partialStops) {
+  const live = { fetchedAt, source, arrivals };
+  if (partialStops.length > 0) live.partialStops = partialStops;
+  return live;
+}
+
+/** ITS 경로 — 6정류장 순회 수집. 부분 실패는 공란 슬롯으로 흡수, 전 정류장 실패만 예외 */
+async function collectFromIts() {
+  const { arrivals, okStops, failedStops } = await collectPerStop(
+    STOPS,
+    async (serviceId) => {
+      const rows = await fetchArrivals(serviceId);
+      return rows.map(normalizeRow).filter((r) => r !== null && ROUTE_IDS.has(r.routeId));
+    },
+    { deadlineMs: PATH_DEADLINE_MS },
+  );
+  if (okStops.length === 0) throw new Error("ITS 전 정류장 수집 실패");
+  return { arrivals, failedStops };
+}
+
+/** TAGO 경로 — ITS 전체 실패 시 폴백 (bopStat 부재: 기점 노선은 클라이언트가 시간표 폴백).
+ *  전 정류장 실패는 예외 → 런 실패, 커밋 생략 (005 T2 — 빈 스냅샷 커밋 금지) */
 async function collectFromTago() {
-  const arrivals = {};
-  for (const serviceId of STOPS) {
-    const items = await fetchTagoArrivals(serviceId);
-    arrivals[String(serviceId)] = tagoNormalizeStop(items);
-    await new Promise((r) => setTimeout(r, 300));
-  }
-  return arrivals;
+  const { arrivals, okStops, failedStops } = await collectPerStop(
+    STOPS,
+    async (serviceId) => tagoNormalizeStop(await fetchTagoArrivals(serviceId)),
+    { deadlineMs: PATH_DEADLINE_MS },
+  );
+  if (okStops.length === 0) throw new Error("TAGO 전 정류장 수집 실패 — 빈 스냅샷 커밋 금지 (005 T2)");
+  return { arrivals, failedStops };
 }
 
 async function main() {
@@ -279,15 +321,16 @@ async function main() {
 
   const outPath = process.argv[2] ?? "live.json";
 
-  // 1차: ITS (품질 최고 — bopStat·remainSec). 실패 시 2차: TAGO 폴백 (규칙 4).
+  // 1차: ITS (품질 최고 — bopStat·remainSec). 전 정류장 실패 시에만 2차: TAGO 폴백 (규칙 4·5).
   let arrivals;
   let source = "its";
+  let partialStops = [];
   try {
-    arrivals = await collectFromIts();
-    console.log("✓ ITS 수집 성공");
+    ({ arrivals, failedStops: partialStops } = await collectFromIts());
+    console.log(`✓ ITS 수집 성공${partialStops.length ? ` — 부분 (실패 정류장: ${partialStops.join(", ")})` : ""}`);
   } catch (itsError) {
     console.error(`ITS 수집 실패 → TAGO 폴백: ${itsError instanceof Error ? itsError.message : itsError}`);
-    arrivals = await collectFromTago();
+    ({ arrivals, failedStops: partialStops } = await collectFromTago());
     source = "tago";
   }
   let rowCount = 0;
@@ -295,10 +338,15 @@ async function main() {
 
   // fetchedAt: KST ISO 8601 (+09:00) — 클라이언트가 본문 기준으로 신선도를 판정한다
   const fetchedAt = new Date(Date.now() + 9 * 3600 * 1000).toISOString().replace("Z", "+09:00");
-  const live = { fetchedAt, source, arrivals };
+  const live = buildLiveSnapshot(fetchedAt, source, arrivals, partialStops);
 
   // 내보내기 전 자가 검증 — 실패 시 기록하지 않고 비정상 종료 (워크플로우가 push 생략)
   if (!/^\d{4}-\d{2}-\d{2}T/.test(live.fetchedAt)) throw new Error("fetchedAt 형식 오류");
+  if (live.partialStops !== undefined) {
+    const stops = STOPS.map(String);
+    const valid = Array.isArray(live.partialStops) && live.partialStops.every((s) => stops.includes(s));
+    if (!valid) throw new Error("partialStops 형식 오류");
+  }
   for (const stop of STOPS.map(String)) {
     if (!Array.isArray(arrivals[stop])) throw new Error(`정류장 ${stop} 누락`);
     for (const row of arrivals[stop]) {
