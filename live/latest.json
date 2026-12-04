@@ -1,6 +1,6 @@
 {
-  "fetchedAt": "2026-12-04T23:01:59.978+09:00",
-  "source": "tago",
+  "fetchedAt": "2026-12-04T23:05:38.708+09:00",
+  "source": "its",
   "arrivals": {
     "40229": [
       {
@@ -8,18 +8,47 @@
         "brtNo": "513",
         "state": "approaching",
         "operating": true,
-        "remainSec": 482,
-        "remainStops": 8
+        "remainSec": 259,
+        "remainStops": 3,
+        "positionKo": "덕하공영차고지(기점)"
+      },
+      {
+        "routeId": "196000422",
+        "brtNo": "513",
+        "state": "end-of-service",
+        "operating": false
+      },
+      {
+        "routeId": "195000178",
+        "brtNo": "713",
+        "state": "end-of-service",
+        "operating": false
+      },
+      {
+        "routeId": "195000216",
+        "brtNo": "743",
+        "state": "end-of-service",
+        "operating": false
+      },
+      {
+        "routeId": "195000222",
+        "brtNo": "753",
+        "state": "end-of-service",
+        "operating": false
       }
     ],
     "40230": [
       {
         "routeId": "196000421",
         "brtNo": "513",
-        "state": "approaching",
-        "operating": true,
-        "remainSec": 250,
-        "remainStops": 4
+        "state": "end-of-service",
+        "operating": false
+      },
+      {
+        "routeId": "196000422",
+        "brtNo": "513",
+        "state": "end-of-service",
+        "operating": false
       }
     ],
     "40231": [
@@ -28,8 +57,33 @@
         "brtNo": "513",
         "state": "approaching",
         "operating": true,
-        "remainSec": 438,
-        "remainStops": 7
+        "remainSec": 224,
+        "remainStops": 2,
+        "positionKo": "덕하공영차고지(기점)"
+      },
+      {
+        "routeId": "196000422",
+        "brtNo": "513",
+        "state": "end-of-service",
+        "operating": false
+      },
+      {
+        "routeId": "195000178",
+        "brtNo": "713",
+        "state": "end-of-service",
+        "operating": false
+      },
+      {
+        "routeId": "195000216",
+        "brtNo": "743",
+        "state": "end-of-service",
+        "operating": false
+      },
+      {
+        "routeId": "195000222",
+        "brtNo": "753",
+        "state": "end-of-service",
+        "operating": false
       }
     ],
     "40232": [
@@ -38,19 +92,58 @@
         "brtNo": "513",
         "state": "approaching",
         "operating": true,
-        "remainSec": 296,
-        "remainStops": 5
+        "remainSec": 35,
+        "remainStops": 0,
+        "positionKo": "덕하공영차고지(기점)"
+      },
+      {
+        "routeId": "196000422",
+        "brtNo": "513",
+        "state": "end-of-service",
+        "operating": false
       }
     ],
-    "40233": [],
+    "40233": [
+      {
+        "routeId": "195000178",
+        "brtNo": "713",
+        "state": "end-of-service",
+        "operating": false
+      },
+      {
+        "routeId": "195000216",
+        "brtNo": "743",
+        "state": "end-of-service",
+        "operating": false
+      },
+      {
+        "routeId": "195000222",
+        "brtNo": "753",
+        "state": "end-of-service",
+        "operating": false
+      },
+      {
+        "routeId": "194000107",
+        "brtNo": "1115",
+        "state": "end-of-service",
+        "operating": false
+      }
+    ],
     "40234": [
       {
         "routeId": "196000421",
         "brtNo": "513",
         "state": "approaching",
         "operating": true,
-        "remainSec": 352,
-        "remainStops": 6
+        "remainSec": 96,
+        "remainStops": 1,
+        "positionKo": "덕하공영차고지(기점)"
+      },
+      {
+        "routeId": "196000422",
+        "brtNo": "513",
+        "state": "end-of-service",
+        "operating": false
       }
     ]
   }
