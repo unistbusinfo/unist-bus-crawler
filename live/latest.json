@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-04T18:12:19.575+09:00",
+  "fetchedAt": "2026-12-04T18:17:09.597+09:00",
   "source": "tago",
   "arrivals": {
     "40229": [
@@ -40,36 +40,20 @@
     ],
     "40231": [
       {
-        "routeId": "195000216",
-        "brtNo": "743",
-        "state": "approaching",
-        "operating": true,
-        "remainSec": 53,
-        "remainStops": 0
-      },
-      {
-        "routeId": "195000222",
-        "brtNo": "753",
-        "state": "approaching",
-        "operating": true,
-        "remainSec": 53,
-        "remainStops": 0
-      },
-      {
         "routeId": "196000421",
         "brtNo": "513",
         "state": "approaching",
         "operating": true,
-        "remainSec": 884,
-        "remainStops": 11
+        "remainSec": 443,
+        "remainStops": 7
       },
       {
         "routeId": "196000422",
         "brtNo": "513",
         "state": "approaching",
         "operating": true,
-        "remainSec": 499,
-        "remainStops": 7
+        "remainSec": 114,
+        "remainStops": 1
       }
     ],
     "40232": [
@@ -78,16 +62,16 @@
         "brtNo": "513",
         "state": "approaching",
         "operating": true,
-        "remainSec": 757,
-        "remainStops": 9
+        "remainSec": 316,
+        "remainStops": 5
       },
       {
         "routeId": "196000422",
         "brtNo": "513",
         "state": "approaching",
         "operating": true,
-        "remainSec": 372,
-        "remainStops": 5
+        "remainSec": 2385,
+        "remainStops": 29
       }
     ],
     "40233": [],
@@ -97,16 +81,16 @@
         "brtNo": "513",
         "state": "approaching",
         "operating": true,
-        "remainSec": 809,
-        "remainStops": 10
+        "remainSec": 368,
+        "remainStops": 6
       },
       {
         "routeId": "196000422",
         "brtNo": "513",
         "state": "approaching",
         "operating": true,
-        "remainSec": 424,
-        "remainStops": 6
+        "remainSec": 39,
+        "remainStops": 0
       }
     ]
   }
