@@ -59,9 +59,9 @@ const TAGO_ENDPOINT =
   "https://apis.data.go.kr/1613000/ArvlInfoInqireService/getSttnAcctoArvlPrearngeInfoList";
 const TAGO_CITY_CODE = "260"; // 울산광역시
 
-/** ITS 정류장 서비스 ID → TAGO nodeId (규칙: 196000000 + serviceId) */
+/** ITS 정류장 서비스 ID → TAGO nodeId (실측: "USB" + 196000000 + serviceId) */
 export function tagoNodeId(serviceId) {
-  return 196000000 + Number(serviceId);
+  return `USB${196000000 + Number(serviceId)}`;
 }
 
 /** TAGO arrmsg1 문구 → 남은 초. 파싱 불가 문구는 null ("곧 도착" 등은 근사치) */
@@ -89,19 +89,31 @@ export function normalizeTagoItem(item) {
     }
     return undefined;
   };
-  const routeId = String(pick("routeId", "routeid", "ROUTEID") ?? "");
+  const rawRouteId = String(pick("routeId", "routeid", "ROUTEID") ?? "");
+  // TAGO routeId는 "USB" prefix 형태 (USB196000421) — ITS brtid와 통일
+  const routeId = rawRouteId.replace(/^USB/, "");
   const brtNo = String(pick("routeNo", "routeno", "routenm", "ROUTENM") ?? "").replace(/\D.*$/, "").trim() || String(pick("routeNo", "routeno") ?? "").trim();
   if (!routeId || !brtNo) return null;
   if (!ROUTE_IDS.has(routeId)) return null; // 대상 외 노선
 
+  const remainSecRaw = Number(pick("arrtime", "ARRTIME"));
+  if (Number.isFinite(remainSecRaw)) {
+    return {
+      routeId, brtNo,
+      state: "approaching",
+      operating: true,
+      remainSec: Math.max(0, Math.round(remainSecRaw)),
+      remainStops: Number.isFinite(Number(pick("arrprevstationcnt"))) ? Math.max(0, Number(pick("arrprevstationcnt"))) : undefined,
+    };
+  }
+  // arrtime 부재 시 문구(arrmsg1/2)로 근사
   const msg = String(pick("arrmsg1", "arrmsg2") ?? "").trim();
   if (!msg || msg.includes("운행종료")) {
     return { routeId, brtNo, state: "end-of-service", operating: false };
   }
   const sec = parseArrmsg(msg);
-  if (sec === null) return null; // 파싱 불가 문구 — 안전하게 스킵
+  if (sec === null) return null;
   const row = { routeId, brtNo, state: "approaching", operating: true, remainSec: Math.max(0, sec) };
-  if (msg.includes("출발대기")) row.originDeparture = null; // TAGO엔 기점대기 시각 없음
   return row;
 }
 

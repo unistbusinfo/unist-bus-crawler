@@ -86,3 +86,23 @@ test("normalizeTagoItem — TAGO 아이템 정규화", async () => {
   // 대상 외 노선 (TAGO routeId가 우리 목록에 없음)
   assert.equal(normalizeTagoItem({ routeId: "999999999", routeno: "999", arrmsg1: "12분" }), null);
 });
+
+test("tagoNodeId — USB prefix nodeId", async () => {
+  const { tagoNodeId } = await import("../crawl-live.mjs");
+  assert.equal(tagoNodeId(40234), "USB196040234");
+  assert.equal(tagoNodeId(40233), "USB196040233");
+});
+
+test("normalizeTagoItem — arrtime 필드·USB routeId 정규화", async () => {
+  const { normalizeTagoItem } = await import("../crawl-live.mjs");
+  const row = normalizeTagoItem({
+    nodeid: "USB196040234", nodenm: "울산과학기술원",
+    routeid: "USB196000421", routeno: 513,
+    arrprevstationcnt: 10, arrtime: 835,
+  });
+  assert.deepEqual(row, {
+    routeId: "196000421", brtNo: "513",
+    state: "approaching", operating: true,
+    remainSec: 835, remainStops: 10,
+  });
+});
