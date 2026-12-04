@@ -133,7 +133,7 @@ test("collectPerStop — 전 정류장 실패면 okStops가 비어 호출자가 
   assert.deepEqual(failedStops, ["40233", "40234"]);
 });
 
-test("collectPerStop — deadline 도달 시 남은 정류장을 시도하지 않는다", async () => {
+test("collectPerStop — deadline 도달 시 남은 정류장은 미시도·공란 슬롯으로 기록한다", async () => {
   const { collectPerStop } = await import("../crawl-live.mjs");
   let t = 0;
   const now = () => t; // 가짜 시계 — 결정론적 마감 판정
@@ -141,10 +141,14 @@ test("collectPerStop — deadline 도달 시 남은 정류장을 시도하지 �
     t += 60;
     return [];
   };
-  const { okStops, failedStops } = await collectPerStop([1, 2, 3, 4], fetchOne, { settleMs: 0, deadlineMs: 100, now });
-  // stop1(0→60) · stop2(60→120) 시도, stop3 직전 120≥100 → 중단
+  const { arrivals, okStops, failedStops } = await collectPerStop([1, 2, 3, 4], fetchOne, { settleMs: 0, deadlineMs: 100, now });
+  // stop1(0→60) · stop2(60→120) 시도, stop3 직전 120≥100 → 중단.
+  // 미시도 stop3·4는 공란 슬롯으로 채워진다 — 슬롯 누락이 자가 검증(정류장 누락)
+  // 런 실패로 이어지지 않게 (005 T1 후속 — 2026-12-04 03:05·03:50Z 실측 크래시)
   assert.deepEqual(okStops, ["1", "2"]);
-  assert.deepEqual(failedStops, []);
+  assert.deepEqual(failedStops, ["3", "4"]);
+  assert.deepEqual(arrivals["3"], []);
+  assert.deepEqual(arrivals["4"], []);
 });
 
 test("collectPerStop — 응답 성공에 행이 0개여도 실패로 세지 않는다", async () => {

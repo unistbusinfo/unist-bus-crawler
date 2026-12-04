@@ -251,7 +251,9 @@ export function normalizeRow(row) {
 /**
  * 정류장 단위 결함 격리 수집 (005 T1).
  * 1정류장 실패는 해당 슬롯을 공란([])으로 두고 계속 진행한다 — 연쇄 실패가 스냅샷
- * 누락으로 이어지지 않게 한다. deadlineMs를 넘기면 남은 정류장을 시도하지 않는다.
+ * 누락으로 이어지지 않게 한다. deadlineMs를 넘기면 남은 정류장을 시도하지 않고,
+ * 미시도 정류장의 슬롯도 공란([])+failedStops로 채운다 — 슬롯 자체가 없으면 호출자의
+ * 자가 검증(정류장 누락)이 런을 실패시켜 부분 스냅샷 발행(T1) 경로를 우회하게 된다.
  * 성공 응답에 행이 0개인 것(운행 종료 직전 등)은 실패로 세지 않는다.
  * 호출자는 okStops가 비면 예외를 던져 경로 폴백(ITS→TAGO)·런 실패(TAGO)를 결정한다 (T2).
  */
@@ -261,9 +263,15 @@ export async function collectPerStop(stops, fetchOne, { settleMs = 300, deadline
   const failedStops = [];
   const start = now();
   const shouldStop = () => now() - start >= deadlineMs;
-  for (const stop of stops) {
+  for (const [index, stop] of stops.entries()) {
     if (shouldStop()) {
       console.error(`마감시한 ${deadlineMs}ms 도달 — 남은 정류장 미시도`);
+      // 미시도 정류장도 결함으로 기록 (005 T1 후속) — 공란 슬롯을 채워 부분 스냅샷
+      // 발행 경로로 흡수한다. 비워 두면 main 자가 검증이 런을 실패시킨다.
+      for (const rest of stops.slice(index)) {
+        arrivals[String(rest)] = [];
+        failedStops.push(String(rest));
+      }
       break;
     }
     try {
