@@ -1,60 +1,16 @@
 {
-  "fetchedAt": "2026-12-04T14:30:32.087+09:00",
+  "fetchedAt": "2026-12-04T14:37:10.807+09:00",
   "source": "its",
   "arrivals": {
-    "40229": [
-      {
-        "routeId": "196000421",
-        "brtNo": "513",
-        "state": "approaching",
-        "operating": true,
-        "remainSec": 1437,
-        "remainStops": 19,
-        "positionKo": "덕하공영차고지(기점)"
-      },
-      {
-        "routeId": "196000422",
-        "brtNo": "513",
-        "state": "approaching",
-        "operating": true,
-        "remainSec": 1421,
-        "remainStops": 16,
-        "positionKo": "삼남신화"
-      },
-      {
-        "routeId": "195000178",
-        "brtNo": "713",
-        "state": "origin-wait",
-        "operating": true,
-        "originDeparture": "1445",
-        "positionKo": "울산과학기술원(기점)"
-      },
-      {
-        "routeId": "195000216",
-        "brtNo": "743",
-        "state": "approaching",
-        "operating": true,
-        "remainSec": 143,
-        "remainStops": 1,
-        "positionKo": "울산과학기술원(기점)"
-      },
-      {
-        "routeId": "195000222",
-        "brtNo": "753",
-        "state": "origin-wait",
-        "operating": true,
-        "originDeparture": "1445",
-        "positionKo": "울산과학기술원(기점)"
-      }
-    ],
+    "40229": [],
     "40230": [
       {
         "routeId": "196000421",
         "brtNo": "513",
         "state": "approaching",
         "operating": true,
-        "remainSec": 1208,
-        "remainStops": 15,
+        "remainSec": 862,
+        "remainStops": 10,
         "positionKo": "덕하공영차고지(기점)"
       },
       {
@@ -62,8 +18,8 @@
         "brtNo": "513",
         "state": "approaching",
         "operating": true,
-        "remainSec": 1146,
-        "remainStops": 12,
+        "remainSec": 1053,
+        "remainStops": 11,
         "positionKo": "삼남신화"
       }
     ],
@@ -73,8 +29,8 @@
         "brtNo": "513",
         "state": "approaching",
         "operating": true,
-        "remainSec": 1446,
-        "remainStops": 18,
+        "remainSec": 1104,
+        "remainStops": 13,
         "positionKo": "덕하공영차고지(기점)"
       },
       {
@@ -82,8 +38,8 @@
         "brtNo": "513",
         "state": "approaching",
         "operating": true,
-        "remainSec": 1382,
-        "remainStops": 15,
+        "remainSec": 1293,
+        "remainStops": 14,
         "positionKo": "삼남신화"
       },
       {
@@ -97,10 +53,9 @@
       {
         "routeId": "195000216",
         "brtNo": "743",
-        "state": "approaching",
+        "state": "origin-wait",
         "operating": true,
-        "remainSec": 103,
-        "remainStops": 0,
+        "originDeparture": "1500",
         "positionKo": "울산과학기술원(기점)"
       },
       {
@@ -118,8 +73,8 @@
         "brtNo": "513",
         "state": "approaching",
         "operating": true,
-        "remainSec": 1258,
-        "remainStops": 16,
+        "remainSec": 912,
+        "remainStops": 11,
         "positionKo": "덕하공영차고지(기점)"
       },
       {
@@ -127,8 +82,8 @@
         "brtNo": "513",
         "state": "approaching",
         "operating": true,
-        "remainSec": 1194,
-        "remainStops": 13,
+        "remainSec": 1101,
+        "remainStops": 12,
         "positionKo": "삼남신화"
       }
     ],
@@ -146,7 +101,7 @@
         "brtNo": "743",
         "state": "origin-wait",
         "operating": true,
-        "originDeparture": "1430",
+        "originDeparture": "1500",
         "positionKo": "울산과학기술원(기점)"
       },
       {
@@ -172,8 +127,8 @@
         "brtNo": "513",
         "state": "approaching",
         "operating": true,
-        "remainSec": 1317,
-        "remainStops": 17,
+        "remainSec": 971,
+        "remainStops": 12,
         "positionKo": "덕하공영차고지(기점)"
       },
       {
@@ -181,10 +136,13 @@
         "brtNo": "513",
         "state": "approaching",
         "operating": true,
-        "remainSec": 1253,
-        "remainStops": 14,
+        "remainSec": 1160,
+        "remainStops": 13,
         "positionKo": "삼남신화"
       }
     ]
-  }
+  },
+  "partialStops": [
+    "40229"
+  ]
 }
