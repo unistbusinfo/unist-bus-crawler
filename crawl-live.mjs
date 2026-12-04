@@ -148,8 +148,8 @@ async function fetchTagoArrivals(serviceId) {
   throw new Error(`TAGO 정류장 ${serviceId} 조회 실패: ${String(lastError)}`);
 }
 
-/** TAGO 아이템 → 정규화 (routeId 필터 + shape) */
-function tagoNormalizeStop(serviceId, items) {
+/** TAGO 아이템 배열 → 정규화 (routeId 필터 + shape) */
+function tagoNormalizeStop(items) {
   const normalized = items
     .map(normalizeTagoItem)
     .filter((r) => r !== null);
