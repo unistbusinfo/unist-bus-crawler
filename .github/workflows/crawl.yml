@@ -22,8 +22,10 @@ jobs:
         with:
           node-version: 22
       # pnpm install 없이 의존성 없는 Node 스크립트만 실행 — 실행 시간 최소화
-      - name: ITS 도착예측 수집 (운행시간 외 스킵)
+      - name: ITS 도착예측 수집 (운행시간 외 스킵·TAGO 폴백)
         id: crawl
+        env:
+          TAGO_API_KEY: ${{ secrets.TAGO_API_KEY }}
         run: |
           out=$(node crawl-live.mjs /tmp/live.json) || exit 1
           echo "$out"
