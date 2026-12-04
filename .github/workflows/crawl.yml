@@ -2,9 +2,12 @@
 name: crawl-live
 on:
   schedule:
-    # 매 5분, 정각 피크 회피를 위해 분 2부터
-    - cron: "*/5 * * * *" # 표준 문법 — 스텝 레인지(2-59/5)가 미발화 원인일 가능성 실험
+    # 매 5분 — GitHub 등록 지연 관찰용 백업 트리거 (주 트리거는 GCP Cloud Scheduler의
+    # repository_dispatch: 외부 트리거라 스케줄러 지연·드롭을 우회한다)
+    - cron: "*/5 * * * *"
   workflow_dispatch:
+  repository_dispatch:
+    types: [crawl]
 
 permissions:
   contents: write
