@@ -162,3 +162,14 @@ test("buildLiveSnapshot — 실패 정류장이 있을 때만 partialStops를 �
   const partial = buildLiveSnapshot("2026-12-04T11:50:00+09:00", "tago", { "40230": [] }, ["40230"]);
   assert.deepEqual(partial.partialStops, ["40230"]);
 });
+
+test("collectPerStop — fetchOne에 shouldStop 컨텍스트를 전달해 재시도 중단에 쓴다 (005 T1)", async () => {
+  const { collectPerStop } = await import("../crawl-live.mjs");
+  let seen = null;
+  await collectPerStop([40233], async (stop, ctx) => {
+    seen = ctx;
+    return [];
+  }, { settleMs: 0, deadlineMs: 5000 });
+  assert.equal(typeof seen.shouldStop, "function");
+  assert.equal(seen.shouldStop(), false); // 마감 전
+});

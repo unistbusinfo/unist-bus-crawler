@@ -121,7 +121,7 @@ export function normalizeTagoItem(item) {
 }
 
 /** TAGO 단일 정류장 도착예측 조회 (curl GET, 재시도 2회) */
-async function fetchTagoArrivals(serviceId) {
+async function fetchTagoArrivals(serviceId, shouldStop = () => false) {
   const key = process.env.TAGO_API_KEY ?? "";
   if (!key) throw new Error("TAGO_API_KEY 미설정 — 폴백 불가");
   const url =
@@ -129,6 +129,7 @@ async function fetchTagoArrivals(serviceId) {
     `&cityCode=${TAGO_CITY_CODE}&nodeId=${tagoNodeId(serviceId)}&_type=json&numOfRows=30`;
   let lastError = null;
   for (let attempt = 1; attempt <= 2; attempt++) {
+    if (shouldStop()) throw new Error("경로 마감시한 도달 — 재시도 중단 (005 T1)");
     try {
       const stdout = await new Promise((resolve, reject) => {
         execFile("curl", ["-s", url, "--max-time", "30", "-H", `User-Agent: ${UA}`],
@@ -163,7 +164,7 @@ const PINNED_IP = "210.97.27.9";
 const TIMEOUT_MS = 45_000; // ITS 간헐 30초 지연 대응 — 길게 잡는다
 const RETRIES = 3;
 /** 경로(ITS/TAGO)별 마감시한 — 다음 dispatch(5분, cancel-in-progress) 안에 종료 보장 (005 T1) */
-const PATH_DEADLINE_MS = 150_000;
+const PATH_DEADLINE_MS = 90_000; // 경로별 마감 — 재시도 중단과 합쳐 경로 최악 ≈ deadline+45초로 런이 5분 dispatch 안에 끝나도록 한다 (005 T1)
 
 /** curl로 ITS POST — 차단 IP 회피 pinning, 빈 응답 시 DNS 원래 이름으로 재시도 */
 function curlPost(body) {
@@ -189,7 +190,7 @@ function curlPost(body) {
   });
 }
 
-async function fetchArrivals(serviceId) {
+async function fetchArrivals(serviceId, shouldStop = () => false) {
   const body = JSON.stringify({
     postData: { serviceName: "routeStationService", methodName: "getRouteStationList", paging: false },
     record: { bnodeId: serviceId },
@@ -197,6 +198,7 @@ async function fetchArrivals(serviceId) {
   });
   let lastError = null;
   for (let attempt = 1; attempt <= RETRIES; attempt++) {
+    if (shouldStop()) throw new Error("경로 마감시한 도달 — 재시도 중단 (005 T1)");
     try {
       const json = JSON.parse(await curlPost(body));
       if (json.resultCode !== "200") throw new Error(`ITS resultCode ${json.resultCode}`);
@@ -258,13 +260,14 @@ export async function collectPerStop(stops, fetchOne, { settleMs = 300, deadline
   const okStops = [];
   const failedStops = [];
   const start = now();
+  const shouldStop = () => now() - start >= deadlineMs;
   for (const stop of stops) {
-    if (now() - start >= deadlineMs) {
+    if (shouldStop()) {
       console.error(`마감시한 ${deadlineMs}ms 도달 — 남은 정류장 미시도`);
       break;
     }
     try {
-      arrivals[String(stop)] = await fetchOne(stop);
+      arrivals[String(stop)] = await fetchOne(stop, { shouldStop });
       okStops.push(String(stop));
     } catch (error) {
       console.error(`정류장 ${stop} 수집 실패 — 공란으로 진행: ${error instanceof Error ? error.message : error}`);
@@ -287,8 +290,8 @@ export function buildLiveSnapshot(fetchedAt, source, arrivals, partialStops) {
 async function collectFromIts() {
   const { arrivals, okStops, failedStops } = await collectPerStop(
     STOPS,
-    async (serviceId) => {
-      const rows = await fetchArrivals(serviceId);
+    async (serviceId, ctx) => {
+      const rows = await fetchArrivals(serviceId, ctx.shouldStop);
       return rows.map(normalizeRow).filter((r) => r !== null && ROUTE_IDS.has(r.routeId));
     },
     { deadlineMs: PATH_DEADLINE_MS },
@@ -302,7 +305,7 @@ async function collectFromIts() {
 async function collectFromTago() {
   const { arrivals, okStops, failedStops } = await collectPerStop(
     STOPS,
-    async (serviceId) => tagoNormalizeStop(await fetchTagoArrivals(serviceId)),
+    async (serviceId, ctx) => tagoNormalizeStop(await fetchTagoArrivals(serviceId, ctx.shouldStop)),
     { deadlineMs: PATH_DEADLINE_MS },
   );
   if (okStops.length === 0) throw new Error("TAGO 전 정류장 수집 실패 — 빈 스냅샷 커밋 금지 (005 T2)");
