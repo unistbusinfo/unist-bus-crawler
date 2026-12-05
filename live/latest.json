@@ -1,137 +1,56 @@
 {
-  "fetchedAt": "2026-12-05T23:11:01.535+09:00",
-  "source": "its",
+  "fetchedAt": "2026-12-05T23:17:05.512+09:00",
+  "source": "tago",
   "arrivals": {
     "40229": [
       {
-        "routeId": "196000421",
-        "brtNo": "513",
-        "state": "end-of-service",
-        "operating": false
-      },
-      {
         "routeId": "196000422",
         "brtNo": "513",
-        "state": "end-of-service",
-        "operating": false
-      },
-      {
-        "routeId": "195000178",
-        "brtNo": "713",
-        "state": "end-of-service",
-        "operating": false
-      },
-      {
-        "routeId": "195000216",
-        "brtNo": "743",
-        "state": "end-of-service",
-        "operating": false
-      },
-      {
-        "routeId": "195000222",
-        "brtNo": "753",
-        "state": "end-of-service",
-        "operating": false
+        "state": "approaching",
+        "operating": true,
+        "remainSec": 2023,
+        "remainStops": 35
       }
     ],
     "40230": [
       {
-        "routeId": "196000421",
-        "brtNo": "513",
-        "state": "end-of-service",
-        "operating": false
-      },
-      {
         "routeId": "196000422",
         "brtNo": "513",
-        "state": "end-of-service",
-        "operating": false
+        "state": "approaching",
+        "operating": true,
+        "remainSec": 1797,
+        "remainStops": 31
       }
     ],
     "40231": [
       {
-        "routeId": "196000421",
-        "brtNo": "513",
-        "state": "end-of-service",
-        "operating": false
-      },
-      {
         "routeId": "196000422",
         "brtNo": "513",
-        "state": "end-of-service",
-        "operating": false
-      },
-      {
-        "routeId": "195000178",
-        "brtNo": "713",
-        "state": "end-of-service",
-        "operating": false
-      },
-      {
-        "routeId": "195000216",
-        "brtNo": "743",
-        "state": "end-of-service",
-        "operating": false
-      },
-      {
-        "routeId": "195000222",
-        "brtNo": "753",
-        "state": "end-of-service",
-        "operating": false
+        "state": "approaching",
+        "operating": true,
+        "remainSec": 1975,
+        "remainStops": 34
       }
     ],
     "40232": [
       {
-        "routeId": "196000421",
-        "brtNo": "513",
-        "state": "end-of-service",
-        "operating": false
-      },
-      {
         "routeId": "196000422",
         "brtNo": "513",
-        "state": "end-of-service",
-        "operating": false
+        "state": "approaching",
+        "operating": true,
+        "remainSec": 1851,
+        "remainStops": 32
       }
     ],
-    "40233": [
-      {
-        "routeId": "195000178",
-        "brtNo": "713",
-        "state": "end-of-service",
-        "operating": false
-      },
-      {
-        "routeId": "195000216",
-        "brtNo": "743",
-        "state": "end-of-service",
-        "operating": false
-      },
-      {
-        "routeId": "195000222",
-        "brtNo": "753",
-        "state": "end-of-service",
-        "operating": false
-      },
-      {
-        "routeId": "194000107",
-        "brtNo": "1115",
-        "state": "end-of-service",
-        "operating": false
-      }
-    ],
+    "40233": [],
     "40234": [
       {
-        "routeId": "196000421",
-        "brtNo": "513",
-        "state": "end-of-service",
-        "operating": false
-      },
-      {
         "routeId": "196000422",
         "brtNo": "513",
-        "state": "end-of-service",
-        "operating": false
+        "state": "approaching",
+        "operating": true,
+        "remainSec": 1907,
+        "remainStops": 33
       }
     ]
   }
