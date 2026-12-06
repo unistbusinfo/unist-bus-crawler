@@ -1,6 +1,6 @@
 {
-  "fetchedAt": "2026-12-06T09:20:38.881+09:00",
-  "source": "its",
+  "fetchedAt": "2026-12-06T09:26:59.547+09:00",
+  "source": "tago",
   "arrivals": {
     "40229": [
       {
@@ -8,44 +8,16 @@
         "brtNo": "513",
         "state": "approaching",
         "operating": true,
-        "remainSec": 2330,
-        "remainStops": 30,
-        "positionKo": "덕하공영차고지(기점)"
+        "remainSec": 2138,
+        "remainStops": 28
       },
       {
         "routeId": "196000422",
         "brtNo": "513",
         "state": "approaching",
         "operating": true,
-        "remainSec": 816,
-        "remainStops": 12,
-        "positionKo": "삼남신화(기점)"
-      },
-      {
-        "routeId": "195000178",
-        "brtNo": "713",
-        "state": "approaching",
-        "operating": true,
-        "remainSec": 123,
-        "remainStops": 1,
-        "positionKo": "울산과학기술원(기점)"
-      },
-      {
-        "routeId": "195000216",
-        "brtNo": "743",
-        "state": "origin-wait",
-        "operating": true,
-        "originDeparture": "0935",
-        "positionKo": "울산과학기술원(기점)"
-      },
-      {
-        "routeId": "195000222",
-        "brtNo": "753",
-        "state": "approaching",
-        "operating": true,
-        "remainSec": 123,
-        "remainStops": 1,
-        "positionKo": "울산과학기술원(기점)"
+        "remainSec": 733,
+        "remainStops": 12
       }
     ],
     "40230": [
@@ -54,18 +26,16 @@
         "brtNo": "513",
         "state": "approaching",
         "operating": true,
-        "remainSec": 2077,
-        "remainStops": 26,
-        "positionKo": "덕하공영차고지(기점)"
+        "remainSec": 1892,
+        "remainStops": 24
       },
       {
         "routeId": "196000422",
         "brtNo": "513",
         "state": "approaching",
         "operating": true,
-        "remainSec": 561,
-        "remainStops": 8,
-        "positionKo": "삼남신화(기점)"
+        "remainSec": 488,
+        "remainStops": 8
       }
     ],
     "40231": [
@@ -74,44 +44,16 @@
         "brtNo": "513",
         "state": "approaching",
         "operating": true,
-        "remainSec": 2296,
-        "remainStops": 29,
-        "positionKo": "덕하공영차고지(기점)"
+        "remainSec": 2076,
+        "remainStops": 27
       },
       {
         "routeId": "196000422",
         "brtNo": "513",
         "state": "approaching",
         "operating": true,
-        "remainSec": 782,
-        "remainStops": 11,
-        "positionKo": "삼남신화(기점)"
-      },
-      {
-        "routeId": "195000178",
-        "brtNo": "713",
-        "state": "approaching",
-        "operating": true,
-        "remainSec": 84,
-        "remainStops": 0,
-        "positionKo": "울산과학기술원(기점)"
-      },
-      {
-        "routeId": "195000216",
-        "brtNo": "743",
-        "state": "origin-wait",
-        "operating": true,
-        "originDeparture": "0935",
-        "positionKo": "울산과학기술원(기점)"
-      },
-      {
-        "routeId": "195000222",
-        "brtNo": "753",
-        "state": "approaching",
-        "operating": true,
-        "remainSec": 84,
-        "remainStops": 0,
-        "positionKo": "울산과학기술원(기점)"
+        "remainSec": 671,
+        "remainStops": 11
       }
     ],
     "40232": [
@@ -120,72 +62,35 @@
         "brtNo": "513",
         "state": "approaching",
         "operating": true,
-        "remainSec": 2122,
-        "remainStops": 27,
-        "positionKo": "덕하공영차고지(기점)"
+        "remainSec": 1941,
+        "remainStops": 25
       },
       {
         "routeId": "196000422",
         "brtNo": "513",
         "state": "approaching",
         "operating": true,
-        "remainSec": 608,
-        "remainStops": 9,
-        "positionKo": "삼남신화(기점)"
+        "remainSec": 536,
+        "remainStops": 9
       }
     ],
-    "40233": [
-      {
-        "routeId": "195000178",
-        "brtNo": "713",
-        "state": "origin-wait",
-        "operating": true,
-        "originDeparture": "0920",
-        "positionKo": "울산과학기술원(기점)"
-      },
-      {
-        "routeId": "195000216",
-        "brtNo": "743",
-        "state": "origin-wait",
-        "operating": true,
-        "originDeparture": "0935",
-        "positionKo": "울산과학기술원(기점)"
-      },
-      {
-        "routeId": "195000222",
-        "brtNo": "753",
-        "state": "origin-wait",
-        "operating": true,
-        "originDeparture": "0920",
-        "positionKo": "울산과학기술원(기점)"
-      },
-      {
-        "routeId": "194000107",
-        "brtNo": "1115",
-        "state": "origin-wait",
-        "operating": true,
-        "originDeparture": "0925",
-        "positionKo": "울산과학기술원(기점)"
-      }
-    ],
+    "40233": [],
     "40234": [
       {
         "routeId": "196000421",
         "brtNo": "513",
         "state": "approaching",
         "operating": true,
-        "remainSec": 2180,
-        "remainStops": 28,
-        "positionKo": "덕하공영차고지(기점)"
+        "remainSec": 1993,
+        "remainStops": 26
       },
       {
         "routeId": "196000422",
         "brtNo": "513",
         "state": "approaching",
         "operating": true,
-        "remainSec": 666,
-        "remainStops": 10,
-        "positionKo": "삼남신화(기점)"
+        "remainSec": 588,
+        "remainStops": 10
       }
     ]
   }
