@@ -1,52 +1,97 @@
 {
-  "fetchedAt": "2026-12-06T11:07:12.075+09:00",
-  "source": "its",
+  "fetchedAt": "2026-12-06T11:11:59.114+09:00",
+  "source": "tago",
   "arrivals": {
-    "40229": [],
-    "40230": [],
-    "40231": [],
-    "40232": [],
-    "40233": [
+    "40229": [
       {
-        "routeId": "195000178",
-        "brtNo": "713",
-        "state": "origin-wait",
+        "routeId": "196000421",
+        "brtNo": "513",
+        "state": "approaching",
         "operating": true,
-        "originDeparture": "1120",
-        "positionKo": "울산과학기술원(기점)"
+        "remainSec": 2076,
+        "remainStops": 27
       },
       {
-        "routeId": "195000216",
-        "brtNo": "743",
-        "state": "origin-wait",
+        "routeId": "196000422",
+        "brtNo": "513",
+        "state": "approaching",
         "operating": true,
-        "originDeparture": "1140",
-        "positionKo": "울산과학기술원(기점)"
-      },
-      {
-        "routeId": "195000222",
-        "brtNo": "753",
-        "state": "origin-wait",
-        "operating": true,
-        "originDeparture": "1115",
-        "positionKo": "울산과학기술원(기점)"
-      },
-      {
-        "routeId": "194000107",
-        "brtNo": "1115",
-        "state": "origin-wait",
-        "operating": true,
-        "originDeparture": "1140",
-        "positionKo": "울산과학기술원(기점)"
+        "remainSec": 534,
+        "remainStops": 8
       }
     ],
-    "40234": []
-  },
-  "partialStops": [
-    "40234",
-    "40232",
-    "40231",
-    "40230",
-    "40229"
-  ]
+    "40230": [
+      {
+        "routeId": "196000421",
+        "brtNo": "513",
+        "state": "approaching",
+        "operating": true,
+        "remainSec": 1843,
+        "remainStops": 23
+      },
+      {
+        "routeId": "196000422",
+        "brtNo": "513",
+        "state": "approaching",
+        "operating": true,
+        "remainSec": 299,
+        "remainStops": 4
+      }
+    ],
+    "40231": [
+      {
+        "routeId": "196000421",
+        "brtNo": "513",
+        "state": "approaching",
+        "operating": true,
+        "remainSec": 2016,
+        "remainStops": 26
+      },
+      {
+        "routeId": "196000422",
+        "brtNo": "513",
+        "state": "approaching",
+        "operating": true,
+        "remainSec": 474,
+        "remainStops": 7
+      }
+    ],
+    "40232": [
+      {
+        "routeId": "196000421",
+        "brtNo": "513",
+        "state": "approaching",
+        "operating": true,
+        "remainSec": 1888,
+        "remainStops": 24
+      },
+      {
+        "routeId": "196000422",
+        "brtNo": "513",
+        "state": "approaching",
+        "operating": true,
+        "remainSec": 346,
+        "remainStops": 5
+      }
+    ],
+    "40233": [],
+    "40234": [
+      {
+        "routeId": "196000421",
+        "brtNo": "513",
+        "state": "approaching",
+        "operating": true,
+        "remainSec": 1941,
+        "remainStops": 25
+      },
+      {
+        "routeId": "196000422",
+        "brtNo": "513",
+        "state": "approaching",
+        "operating": true,
+        "remainSec": 399,
+        "remainStops": 6
+      }
+    ]
+  }
 }
