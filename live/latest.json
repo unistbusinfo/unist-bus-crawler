@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-08T20:27:17.185+09:00",
+  "fetchedAt": "2026-12-08T20:32:16.226+09:00",
   "source": "its",
   "arrivals": {
     "40229": [],
@@ -28,7 +28,7 @@
         "brtNo": "753",
         "state": "origin-wait",
         "operating": true,
-        "originDeparture": "2025",
+        "originDeparture": "2055",
         "positionKo": "울산과학기술원(기점)"
       },
       {
@@ -46,8 +46,8 @@
         "brtNo": "513",
         "state": "approaching",
         "operating": true,
-        "remainSec": 1009,
-        "remainStops": 15,
+        "remainSec": 703,
+        "remainStops": 10,
         "positionKo": "덕하공영차고지(기점)"
       },
       {
@@ -55,8 +55,8 @@
         "brtNo": "513",
         "state": "approaching",
         "operating": true,
-        "remainSec": 758,
-        "remainStops": 11,
+        "remainSec": 382,
+        "remainStops": 6,
         "positionKo": "삼남신화(기점)"
       }
     ]
