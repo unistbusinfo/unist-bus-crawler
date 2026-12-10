@@ -1,18 +1,15 @@
 {
-  "fetchedAt": "2026-12-10T11:12:16.618+09:00",
+  "fetchedAt": "2026-12-10T11:16:19.342+09:00",
   "source": "its",
   "arrivals": {
-    "40229": [],
-    "40230": [],
-    "40231": [],
-    "40232": [
+    "40229": [
       {
         "routeId": "196000421",
         "brtNo": "513",
         "state": "approaching",
         "operating": true,
-        "remainSec": 37,
-        "remainStops": 0,
+        "remainSec": 1662,
+        "remainStops": 23,
         "positionKo": "덕하공영차고지(기점)"
       },
       {
@@ -20,8 +17,118 @@
         "brtNo": "513",
         "state": "approaching",
         "operating": true,
-        "remainSec": 2332,
-        "remainStops": 30,
+        "remainSec": 2132,
+        "remainStops": 28,
+        "positionKo": "삼남신화(기점)"
+      },
+      {
+        "routeId": "195000178",
+        "brtNo": "713",
+        "state": "approaching",
+        "operating": true,
+        "remainSec": 28,
+        "remainStops": 0,
+        "positionKo": "울산과학기술원(기점)"
+      },
+      {
+        "routeId": "195000216",
+        "brtNo": "743",
+        "state": "origin-wait",
+        "operating": true,
+        "originDeparture": "1140",
+        "positionKo": "울산과학기술원(기점)"
+      },
+      {
+        "routeId": "195000222",
+        "brtNo": "753",
+        "state": "origin-wait",
+        "operating": true,
+        "originDeparture": "1125",
+        "positionKo": "울산과학기술원(기점)"
+      }
+    ],
+    "40230": [
+      {
+        "routeId": "196000421",
+        "brtNo": "513",
+        "state": "approaching",
+        "operating": true,
+        "remainSec": 1397,
+        "remainStops": 19,
+        "positionKo": "덕하공영차고지(기점)"
+      },
+      {
+        "routeId": "196000422",
+        "brtNo": "513",
+        "state": "approaching",
+        "operating": true,
+        "remainSec": 1879,
+        "remainStops": 24,
+        "positionKo": "삼남신화(기점)"
+      }
+    ],
+    "40231": [
+      {
+        "routeId": "196000421",
+        "brtNo": "513",
+        "state": "approaching",
+        "operating": true,
+        "remainSec": 1774,
+        "remainStops": 23,
+        "positionKo": "덕하공영차고지(기점)"
+      },
+      {
+        "routeId": "196000422",
+        "brtNo": "513",
+        "state": "approaching",
+        "operating": true,
+        "remainSec": 2190,
+        "remainStops": 28,
+        "positionKo": "삼남신화(기점)"
+      },
+      {
+        "routeId": "195000178",
+        "brtNo": "713",
+        "state": "approaching",
+        "operating": true,
+        "remainSec": 109,
+        "remainStops": 0,
+        "positionKo": "울산과학기술원(기점)"
+      },
+      {
+        "routeId": "195000216",
+        "brtNo": "743",
+        "state": "origin-wait",
+        "operating": true,
+        "originDeparture": "1140",
+        "positionKo": "울산과학기술원(기점)"
+      },
+      {
+        "routeId": "195000222",
+        "brtNo": "753",
+        "state": "origin-wait",
+        "operating": true,
+        "originDeparture": "1125",
+        "positionKo": "울산과학기술원(기점)"
+      }
+    ],
+    "40232": [
+      {
+        "routeId": "196000421",
+        "brtNo": "513",
+        "state": "approaching",
+        "operating": true,
+        "remainSec": 1597,
+        "remainStops": 21,
+        "positionKo": "덕하공영차고지(기점)"
+      },
+      {
+        "routeId": "196000422",
+        "brtNo": "513",
+        "state": "approaching",
+        "operating": true,
+        "remainSec": 2013,
+        "remainStops": 26,
         "positionKo": "삼남신화(기점)"
       }
     ],
@@ -65,8 +172,8 @@
         "brtNo": "513",
         "state": "approaching",
         "operating": true,
-        "remainSec": 115,
-        "remainStops": 2,
+        "remainSec": 1653,
+        "remainStops": 22,
         "positionKo": "덕하공영차고지(기점)"
       },
       {
@@ -74,15 +181,10 @@
         "brtNo": "513",
         "state": "approaching",
         "operating": true,
-        "remainSec": 2415,
-        "remainStops": 32,
+        "remainSec": 2069,
+        "remainStops": 27,
         "positionKo": "삼남신화(기점)"
       }
     ]
-  },
-  "partialStops": [
-    "40231",
-    "40230",
-    "40229"
-  ]
+  }
 }
