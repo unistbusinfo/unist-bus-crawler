@@ -132,8 +132,11 @@ async function fetchTagoArrivals(serviceId, shouldStop = () => false) {
     if (shouldStop()) throw new Error("경로 마감시한 도달 — 재시도 중단 (005 T1)");
     try {
       const stdout = await new Promise((resolve, reject) => {
-        execFile("curl", ["-s", url, "--max-time", "30", "-H", `User-Agent: ${UA}`],
-          { timeout: 35_000, maxBuffer: 10 * 1024 * 1024 },
+        // --max-time 15: TAGO 정상 응답은 ~1초 (2026-12-10 실측 0.1s). 30초였을 때는
+        // 한 정류장이 30×2+백오프 ≈ 62초를 삼켜 90초 마감에서 나머지 정류장이
+        // 미시도로 묶였고, 부분 혼잡에서도 전 실패(T2 런 실패)가 나왔다.
+        execFile("curl", ["-sS", url, "--max-time", "15", "-H", `User-Agent: ${UA}`],
+          { timeout: 20_000, maxBuffer: 10 * 1024 * 1024 },
           (error, stdout) => (error ? reject(error) : resolve(stdout)));
       });
       if (!stdout.trim()) throw new Error("TAGO 빈 응답");
@@ -149,7 +152,7 @@ async function fetchTagoArrivals(serviceId, shouldStop = () => false) {
       if (attempt < 2) await new Promise((r) => setTimeout(r, 2000));
     }
   }
-  throw new Error(`TAGO 정류장 ${serviceId} 조회 실패: ${String(lastError)}`);
+  throw new Error(`TAGO 정류장 ${serviceId} 조회 실패: ${describeExecError(lastError)}`);
 }
 
 /** TAGO 아이템 배열 → 정규화 (routeId 필터 + shape) */
@@ -166,13 +169,24 @@ const RETRIES = 3;
 /** 경로(ITS/TAGO)별 마감시한 — 다음 dispatch(5분, cancel-in-progress) 안에 종료 보장 (005 T1) */
 const PATH_DEADLINE_MS = 90_000; // 경로별 마감 — 재시도 중단과 합쳐 경로 최악 ≈ deadline+45초로 런이 5분 dispatch 안에 끝나도록 한다 (005 T1)
 
-/** curl로 ITS POST — 차단 IP 회피 pinning, 빈 응답 시 DNS 원래 이름으로 재시도 */
+/** execFile 에러 → 원인 판별 가능한 문자열 — curl exit code·signal·stderr를 남긴다.
+ *  2026-12-10 05:45·07:50·09:00 KST 3연속 실패에서 "Command failed: curl …"만으로는
+ *  timeout(28)/DNS(6)/연결거부(7) 구분이 불가했던 사후 대응 (005 후속). */
+function describeExecError(error) {
+  if (!(error instanceof Error)) return String(error);
+  const exit = error.code ?? (error.killed ? `signal ${error.signal}` : "미확인");
+  const stderr = typeof error.stderr === "string" ? error.stderr.trim().slice(0, 200) : "";
+  return stderr ? `${error.message} — exit=${exit}, stderr: ${stderr}` : `${error.message} — exit=${exit}`;
+}
+
+/** curl로 ITS POST — 차단 IP 회피 pinning, 빈 응답 시 DNS 원래 이름으로 재시도.
+ *  -sS: 실패 시 curl 오류 메시지를 stderr로 남겨 진단 가능하게 한다 */
 function curlPost(body) {
   const run = (extraArgs) =>
     new Promise((resolve, reject) => {
       execFile(
         "curl",
-        ["-s", "-X", "POST", ENDPOINT,
+        ["-sS", "-X", "POST", ENDPOINT,
          "-H", `User-Agent: ${UA}`,
          "-H", "Content-Type: text/plain",
          "--max-time", String(TIMEOUT_MS / 1000),
@@ -208,7 +222,7 @@ async function fetchArrivals(serviceId, shouldStop = () => false) {
       if (attempt < RETRIES) await new Promise((r) => setTimeout(r, 2000 * attempt));
     }
   }
-  throw new Error(`정류장 ${serviceId} 조회 실패: ${String(lastError)}`);
+  throw new Error(`정류장 ${serviceId} 조회 실패: ${describeExecError(lastError)}`);
 }
 
 /** ITS 도착 행 → live.json 정규화 행 (테스트에서도 사용) */
