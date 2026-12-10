@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-11T07:37:17.184+09:00",
+  "fetchedAt": "2026-12-11T07:42:23.834+09:00",
   "source": "tago",
   "arrivals": {
     "40229": [
@@ -48,16 +48,8 @@
     ],
     "40231": [
       {
-        "routeId": "195000178",
-        "brtNo": "713",
-        "state": "approaching",
-        "operating": true,
-        "remainSec": 46,
-        "remainStops": 0
-      },
-      {
-        "routeId": "195000222",
-        "brtNo": "753",
+        "routeId": "195000216",
+        "brtNo": "743",
         "state": "approaching",
         "operating": true,
         "remainSec": 46,
@@ -68,36 +60,19 @@
         "brtNo": "513",
         "state": "approaching",
         "operating": true,
-        "remainSec": 558,
-        "remainStops": 8
+        "remainSec": 117,
+        "remainStops": 1
       },
       {
         "routeId": "196000422",
         "brtNo": "513",
         "state": "approaching",
         "operating": true,
-        "remainSec": 314,
-        "remainStops": 4
+        "remainSec": 40,
+        "remainStops": 0
       }
     ],
-    "40232": [
-      {
-        "routeId": "196000421",
-        "brtNo": "513",
-        "state": "approaching",
-        "operating": true,
-        "remainSec": 431,
-        "remainStops": 6
-      },
-      {
-        "routeId": "196000422",
-        "brtNo": "513",
-        "state": "approaching",
-        "operating": true,
-        "remainSec": 187,
-        "remainStops": 2
-      }
-    ],
+    "40232": [],
     "40233": [],
     "40234": [
       {
@@ -105,17 +80,20 @@
         "brtNo": "513",
         "state": "approaching",
         "operating": true,
-        "remainSec": 485,
-        "remainStops": 7
+        "remainSec": 44,
+        "remainStops": 0
       },
       {
         "routeId": "196000422",
         "brtNo": "513",
         "state": "approaching",
         "operating": true,
-        "remainSec": 241,
-        "remainStops": 3
+        "remainSec": 1150,
+        "remainStops": 13
       }
     ]
-  }
+  },
+  "partialStops": [
+    "40232"
+  ]
 }
