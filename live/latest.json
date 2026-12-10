@@ -1,135 +1,11 @@
 {
-  "fetchedAt": "2026-12-10T19:00:40.470+09:00",
+  "fetchedAt": "2026-12-10T19:06:53.410+09:00",
   "source": "its",
   "arrivals": {
-    "40229": [
-      {
-        "routeId": "196000421",
-        "brtNo": "513",
-        "state": "approaching",
-        "operating": true,
-        "remainSec": 2958,
-        "remainStops": 31,
-        "positionKo": "덕하공영차고지(기점)"
-      },
-      {
-        "routeId": "196000422",
-        "brtNo": "513",
-        "state": "approaching",
-        "operating": true,
-        "remainSec": 2115,
-        "remainStops": 26,
-        "positionKo": "삼남신화(기점)"
-      },
-      {
-        "routeId": "195000178",
-        "brtNo": "713",
-        "state": "origin-wait",
-        "operating": true,
-        "originDeparture": "1910",
-        "positionKo": "울산과학기술원(기점)"
-      },
-      {
-        "routeId": "195000216",
-        "brtNo": "743",
-        "state": "origin-wait",
-        "operating": true,
-        "originDeparture": "1920",
-        "positionKo": "울산과학기술원(기점)"
-      },
-      {
-        "routeId": "195000222",
-        "brtNo": "753",
-        "state": "origin-wait",
-        "operating": true,
-        "originDeparture": "1915",
-        "positionKo": "울산과학기술원(기점)"
-      }
-    ],
-    "40230": [
-      {
-        "routeId": "196000421",
-        "brtNo": "513",
-        "state": "approaching",
-        "operating": true,
-        "remainSec": 2670,
-        "remainStops": 27,
-        "positionKo": "덕하공영차고지(기점)"
-      },
-      {
-        "routeId": "196000422",
-        "brtNo": "513",
-        "state": "approaching",
-        "operating": true,
-        "remainSec": 1828,
-        "remainStops": 22,
-        "positionKo": "삼남신화(기점)"
-      }
-    ],
-    "40231": [
-      {
-        "routeId": "196000421",
-        "brtNo": "513",
-        "state": "approaching",
-        "operating": true,
-        "remainSec": 2918,
-        "remainStops": 30,
-        "positionKo": "덕하공영차고지(기점)"
-      },
-      {
-        "routeId": "196000422",
-        "brtNo": "513",
-        "state": "approaching",
-        "operating": true,
-        "remainSec": 2075,
-        "remainStops": 25,
-        "positionKo": "삼남신화(기점)"
-      },
-      {
-        "routeId": "195000178",
-        "brtNo": "713",
-        "state": "origin-wait",
-        "operating": true,
-        "originDeparture": "1910",
-        "positionKo": "울산과학기술원(기점)"
-      },
-      {
-        "routeId": "195000216",
-        "brtNo": "743",
-        "state": "origin-wait",
-        "operating": true,
-        "originDeparture": "1920",
-        "positionKo": "울산과학기술원(기점)"
-      },
-      {
-        "routeId": "195000222",
-        "brtNo": "753",
-        "state": "origin-wait",
-        "operating": true,
-        "originDeparture": "1915",
-        "positionKo": "울산과학기술원(기점)"
-      }
-    ],
-    "40232": [
-      {
-        "routeId": "196000421",
-        "brtNo": "513",
-        "state": "approaching",
-        "operating": true,
-        "remainSec": 2723,
-        "remainStops": 28,
-        "positionKo": "덕하공영차고지(기점)"
-      },
-      {
-        "routeId": "196000422",
-        "brtNo": "513",
-        "state": "approaching",
-        "operating": true,
-        "remainSec": 1880,
-        "remainStops": 23,
-        "positionKo": "삼남신화(기점)"
-      }
-    ],
+    "40229": [],
+    "40230": [],
+    "40231": [],
+    "40232": [],
     "40233": [
       {
         "routeId": "195000178",
@@ -164,25 +40,13 @@
         "positionKo": "울산과학기술원(기점)"
       }
     ],
-    "40234": [
-      {
-        "routeId": "196000421",
-        "brtNo": "513",
-        "state": "approaching",
-        "operating": true,
-        "remainSec": 2783,
-        "remainStops": 29,
-        "positionKo": "덕하공영차고지(기점)"
-      },
-      {
-        "routeId": "196000422",
-        "brtNo": "513",
-        "state": "approaching",
-        "operating": true,
-        "remainSec": 1940,
-        "remainStops": 24,
-        "positionKo": "삼남신화(기점)"
-      }
-    ]
-  }
+    "40234": []
+  },
+  "partialStops": [
+    "40234",
+    "40232",
+    "40231",
+    "40230",
+    "40229"
+  ]
 }
