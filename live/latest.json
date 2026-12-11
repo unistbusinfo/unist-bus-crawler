@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-11T18:20:37.157+09:00",
+  "fetchedAt": "2026-12-11T18:25:31.367+09:00",
   "source": "its",
   "arrivals": {
     "40229": [
@@ -8,8 +8,8 @@
         "brtNo": "513",
         "state": "approaching",
         "operating": true,
-        "remainSec": 2243,
-        "remainStops": 25,
+        "remainSec": 1934,
+        "remainStops": 22,
         "positionKo": "덕하공영차고지(기점)"
       },
       {
@@ -17,16 +17,17 @@
         "brtNo": "513",
         "state": "approaching",
         "operating": true,
-        "remainSec": 2098,
-        "remainStops": 26,
+        "remainSec": 1892,
+        "remainStops": 22,
         "positionKo": "삼남신화(기점)"
       },
       {
         "routeId": "195000178",
         "brtNo": "713",
-        "state": "origin-wait",
+        "state": "approaching",
         "operating": true,
-        "originDeparture": "1825",
+        "remainSec": 125,
+        "remainStops": 1,
         "positionKo": "울산과학기술원(기점)"
       },
       {
@@ -40,9 +41,10 @@
       {
         "routeId": "195000222",
         "brtNo": "753",
-        "state": "origin-wait",
+        "state": "approaching",
         "operating": true,
-        "originDeparture": "1825",
+        "remainSec": 125,
+        "remainStops": 1,
         "positionKo": "울산과학기술원(기점)"
       }
     ],
@@ -52,8 +54,8 @@
         "brtNo": "513",
         "state": "approaching",
         "operating": true,
-        "remainSec": 1975,
-        "remainStops": 21,
+        "remainSec": 1672,
+        "remainStops": 18,
         "positionKo": "덕하공영차고지(기점)"
       },
       {
@@ -61,8 +63,8 @@
         "brtNo": "513",
         "state": "approaching",
         "operating": true,
-        "remainSec": 1830,
-        "remainStops": 22,
+        "remainSec": 1630,
+        "remainStops": 18,
         "positionKo": "삼남신화(기점)"
       }
     ],
@@ -72,8 +74,8 @@
         "brtNo": "513",
         "state": "approaching",
         "operating": true,
-        "remainSec": 2203,
-        "remainStops": 24,
+        "remainSec": 1894,
+        "remainStops": 21,
         "positionKo": "덕하공영차고지(기점)"
       },
       {
@@ -81,16 +83,17 @@
         "brtNo": "513",
         "state": "approaching",
         "operating": true,
-        "remainSec": 2058,
-        "remainStops": 25,
+        "remainSec": 1852,
+        "remainStops": 21,
         "positionKo": "삼남신화(기점)"
       },
       {
         "routeId": "195000178",
         "brtNo": "713",
-        "state": "origin-wait",
+        "state": "approaching",
         "operating": true,
-        "originDeparture": "1825",
+        "remainSec": 86,
+        "remainStops": 0,
         "positionKo": "울산과학기술원(기점)"
       },
       {
@@ -104,9 +107,10 @@
       {
         "routeId": "195000222",
         "brtNo": "753",
-        "state": "origin-wait",
+        "state": "approaching",
         "operating": true,
-        "originDeparture": "1825",
+        "remainSec": 86,
+        "remainStops": 0,
         "positionKo": "울산과학기술원(기점)"
       }
     ],
@@ -116,8 +120,8 @@
         "brtNo": "513",
         "state": "approaching",
         "operating": true,
-        "remainSec": 2021,
-        "remainStops": 22,
+        "remainSec": 1718,
+        "remainStops": 19,
         "positionKo": "덕하공영차고지(기점)"
       },
       {
@@ -125,8 +129,8 @@
         "brtNo": "513",
         "state": "approaching",
         "operating": true,
-        "remainSec": 1876,
-        "remainStops": 23,
+        "remainSec": 1676,
+        "remainStops": 19,
         "positionKo": "삼남신화(기점)"
       }
     ],
@@ -170,8 +174,8 @@
         "brtNo": "513",
         "state": "approaching",
         "operating": true,
-        "remainSec": 2077,
-        "remainStops": 23,
+        "remainSec": 1774,
+        "remainStops": 20,
         "positionKo": "덕하공영차고지(기점)"
       },
       {
@@ -179,8 +183,8 @@
         "brtNo": "513",
         "state": "approaching",
         "operating": true,
-        "remainSec": 1932,
-        "remainStops": 24,
+        "remainSec": 1732,
+        "remainStops": 20,
         "positionKo": "삼남신화(기점)"
       }
     ]
