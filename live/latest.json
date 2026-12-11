@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-11T23:02:14.809+09:00",
+  "fetchedAt": "2026-12-11T23:06:55.837+09:00",
   "source": "its",
   "arrivals": {
     "40229": [],
@@ -32,22 +32,10 @@
         "operating": false
       }
     ],
-    "40234": [
-      {
-        "routeId": "196000421",
-        "brtNo": "513",
-        "state": "end-of-service",
-        "operating": false
-      },
-      {
-        "routeId": "196000422",
-        "brtNo": "513",
-        "state": "end-of-service",
-        "operating": false
-      }
-    ]
+    "40234": []
   },
   "partialStops": [
+    "40234",
     "40232",
     "40231",
     "40230",
