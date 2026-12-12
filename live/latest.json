@@ -1,152 +1,56 @@
 {
-  "fetchedAt": "2026-12-12T23:05:39.048+09:00",
-  "source": "its",
+  "fetchedAt": "2026-12-12T23:11:56.141+09:00",
+  "source": "tago",
   "arrivals": {
     "40229": [
-      {
-        "routeId": "196000421",
-        "brtNo": "513",
-        "state": "end-of-service",
-        "operating": false
-      },
       {
         "routeId": "196000422",
         "brtNo": "513",
         "state": "approaching",
         "operating": true,
-        "remainSec": 2391,
-        "remainStops": 35,
-        "positionKo": "삼남신화(기점)"
-      },
-      {
-        "routeId": "195000178",
-        "brtNo": "713",
-        "state": "end-of-service",
-        "operating": false
-      },
-      {
-        "routeId": "195000216",
-        "brtNo": "743",
-        "state": "end-of-service",
-        "operating": false
-      },
-      {
-        "routeId": "195000222",
-        "brtNo": "753",
-        "state": "end-of-service",
-        "operating": false
+        "remainSec": 2018,
+        "remainStops": 35
       }
     ],
     "40230": [
       {
-        "routeId": "196000421",
-        "brtNo": "513",
-        "state": "end-of-service",
-        "operating": false
-      },
-      {
         "routeId": "196000422",
         "brtNo": "513",
         "state": "approaching",
         "operating": true,
-        "remainSec": 2137,
-        "remainStops": 31,
-        "positionKo": "삼남신화(기점)"
+        "remainSec": 1792,
+        "remainStops": 31
       }
     ],
     "40231": [
       {
-        "routeId": "196000421",
-        "brtNo": "513",
-        "state": "end-of-service",
-        "operating": false
-      },
-      {
         "routeId": "196000422",
         "brtNo": "513",
         "state": "approaching",
         "operating": true,
-        "remainSec": 2351,
-        "remainStops": 34,
-        "positionKo": "삼남신화(기점)"
-      },
-      {
-        "routeId": "195000178",
-        "brtNo": "713",
-        "state": "end-of-service",
-        "operating": false
-      },
-      {
-        "routeId": "195000216",
-        "brtNo": "743",
-        "state": "end-of-service",
-        "operating": false
-      },
-      {
-        "routeId": "195000222",
-        "brtNo": "753",
-        "state": "end-of-service",
-        "operating": false
+        "remainSec": 1970,
+        "remainStops": 34
       }
     ],
     "40232": [
       {
-        "routeId": "196000421",
-        "brtNo": "513",
-        "state": "end-of-service",
-        "operating": false
-      },
-      {
         "routeId": "196000422",
         "brtNo": "513",
         "state": "approaching",
         "operating": true,
-        "remainSec": 2187,
-        "remainStops": 32,
-        "positionKo": "삼남신화(기점)"
+        "remainSec": 1846,
+        "remainStops": 32
       }
     ],
-    "40233": [
-      {
-        "routeId": "195000178",
-        "brtNo": "713",
-        "state": "end-of-service",
-        "operating": false
-      },
-      {
-        "routeId": "195000216",
-        "brtNo": "743",
-        "state": "end-of-service",
-        "operating": false
-      },
-      {
-        "routeId": "195000222",
-        "brtNo": "753",
-        "state": "end-of-service",
-        "operating": false
-      },
-      {
-        "routeId": "194000107",
-        "brtNo": "1115",
-        "state": "end-of-service",
-        "operating": false
-      }
-    ],
+    "40233": [],
     "40234": [
       {
-        "routeId": "196000421",
-        "brtNo": "513",
-        "state": "end-of-service",
-        "operating": false
-      },
-      {
         "routeId": "196000422",
         "brtNo": "513",
         "state": "approaching",
         "operating": true,
-        "remainSec": 2248,
-        "remainStops": 33,
-        "positionKo": "삼남신화(기점)"
+        "remainSec": 1900,
+        "remainStops": 33
       }
     ]
   }
