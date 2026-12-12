@@ -1,70 +1,97 @@
 {
-  "fetchedAt": "2026-12-12T09:16:52.214+09:00",
-  "source": "its",
+  "fetchedAt": "2026-12-12T09:22:05.453+09:00",
+  "source": "tago",
   "arrivals": {
-    "40229": [],
-    "40230": [],
-    "40231": [],
-    "40232": [],
-    "40233": [
-      {
-        "routeId": "195000178",
-        "brtNo": "713",
-        "state": "origin-wait",
-        "operating": true,
-        "originDeparture": "0940",
-        "positionKo": "울산과학기술원(기점)"
-      },
-      {
-        "routeId": "195000216",
-        "brtNo": "743",
-        "state": "origin-wait",
-        "operating": true,
-        "originDeparture": "0935",
-        "positionKo": "울산과학기술원(기점)"
-      },
-      {
-        "routeId": "195000222",
-        "brtNo": "753",
-        "state": "origin-wait",
-        "operating": true,
-        "originDeparture": "0920",
-        "positionKo": "울산과학기술원(기점)"
-      },
-      {
-        "routeId": "194000107",
-        "brtNo": "1115",
-        "state": "origin-wait",
-        "operating": true,
-        "originDeparture": "0925",
-        "positionKo": "울산과학기술원(기점)"
-      }
-    ],
-    "40234": [
+    "40229": [
       {
         "routeId": "196000421",
         "brtNo": "513",
         "state": "approaching",
         "operating": true,
-        "remainSec": 390,
-        "remainStops": 7,
-        "positionKo": "덕하공영차고지(기점)"
+        "remainSec": 284,
+        "remainStops": 4
       },
       {
         "routeId": "196000422",
         "brtNo": "513",
         "state": "approaching",
         "operating": true,
-        "remainSec": 770,
-        "remainStops": 12,
-        "positionKo": "삼남신화(기점)"
+        "remainSec": 760,
+        "remainStops": 12
+      }
+    ],
+    "40230": [
+      {
+        "routeId": "196000421",
+        "brtNo": "513",
+        "state": "approaching",
+        "operating": true,
+        "remainSec": 55,
+        "remainStops": 0
+      },
+      {
+        "routeId": "196000422",
+        "brtNo": "513",
+        "state": "approaching",
+        "operating": true,
+        "remainSec": 530,
+        "remainStops": 8
+      }
+    ],
+    "40231": [
+      {
+        "routeId": "196000421",
+        "brtNo": "513",
+        "state": "approaching",
+        "operating": true,
+        "remainSec": 224,
+        "remainStops": 3
+      },
+      {
+        "routeId": "196000422",
+        "brtNo": "513",
+        "state": "approaching",
+        "operating": true,
+        "remainSec": 700,
+        "remainStops": 11
+      }
+    ],
+    "40232": [
+      {
+        "routeId": "196000421",
+        "brtNo": "513",
+        "state": "approaching",
+        "operating": true,
+        "remainSec": 97,
+        "remainStops": 1
+      },
+      {
+        "routeId": "196000422",
+        "brtNo": "513",
+        "state": "approaching",
+        "operating": true,
+        "remainSec": 573,
+        "remainStops": 9
+      }
+    ],
+    "40233": [],
+    "40234": [
+      {
+        "routeId": "196000421",
+        "brtNo": "513",
+        "state": "approaching",
+        "operating": true,
+        "remainSec": 150,
+        "remainStops": 2
+      },
+      {
+        "routeId": "196000422",
+        "brtNo": "513",
+        "state": "approaching",
+        "operating": true,
+        "remainSec": 626,
+        "remainStops": 10
       }
     ]
-  },
-  "partialStops": [
-    "40232",
-    "40231",
-    "40230",
-    "40229"
-  ]
+  }
 }
