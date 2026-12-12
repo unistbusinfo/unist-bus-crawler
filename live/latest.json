@@ -1,31 +1,15 @@
 {
-  "fetchedAt": "2026-12-13T07:56:59.731+09:00",
+  "fetchedAt": "2026-12-13T08:02:07.985+09:00",
   "source": "tago",
   "arrivals": {
     "40229": [
-      {
-        "routeId": "195000222",
-        "brtNo": "753",
-        "state": "approaching",
-        "operating": true,
-        "remainSec": 106,
-        "remainStops": 1
-      },
       {
         "routeId": "196000421",
         "brtNo": "513",
         "state": "approaching",
         "operating": true,
-        "remainSec": 575,
-        "remainStops": 9
-      },
-      {
-        "routeId": "196000422",
-        "brtNo": "513",
-        "state": "approaching",
-        "operating": true,
-        "remainSec": 64,
-        "remainStops": 1
+        "remainSec": 277,
+        "remainStops": 4
       }
     ],
     "40230": [
@@ -34,34 +18,18 @@
         "brtNo": "513",
         "state": "approaching",
         "operating": true,
-        "remainSec": 334,
-        "remainStops": 5
+        "remainSec": 58,
+        "remainStops": 0
       }
     ],
     "40231": [
-      {
-        "routeId": "195000222",
-        "brtNo": "753",
-        "state": "approaching",
-        "operating": true,
-        "remainSec": 54,
-        "remainStops": 0
-      },
       {
         "routeId": "196000421",
         "brtNo": "513",
         "state": "approaching",
         "operating": true,
-        "remainSec": 523,
-        "remainStops": 8
-      },
-      {
-        "routeId": "196000422",
-        "brtNo": "513",
-        "state": "approaching",
-        "operating": true,
-        "remainSec": 39,
-        "remainStops": 0
+        "remainSec": 229,
+        "remainStops": 3
       }
     ],
     "40232": [
@@ -70,8 +38,8 @@
         "brtNo": "513",
         "state": "approaching",
         "operating": true,
-        "remainSec": 378,
-        "remainStops": 6
+        "remainSec": 102,
+        "remainStops": 1
       }
     ],
     "40233": [],
@@ -81,8 +49,8 @@
         "brtNo": "513",
         "state": "approaching",
         "operating": true,
-        "remainSec": 431,
-        "remainStops": 7
+        "remainSec": 157,
+        "remainStops": 2
       }
     ]
   }
