@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-13T16:45:28.123+09:00",
+  "fetchedAt": "2026-12-13T16:50:37.004+09:00",
   "source": "its",
   "arrivals": {
     "40229": [
@@ -8,8 +8,8 @@
         "brtNo": "513",
         "state": "approaching",
         "operating": true,
-        "remainSec": 268,
-        "remainStops": 3,
+        "remainSec": 3694,
+        "remainStops": 46,
         "positionKo": "덕하공영차고지(기점)"
       },
       {
@@ -49,9 +49,10 @@
       {
         "routeId": "196000421",
         "brtNo": "513",
-        "state": "origin-wait",
+        "state": "approaching",
         "operating": true,
-        "originDeparture": "1650",
+        "remainSec": 3416,
+        "remainStops": 42,
         "positionKo": "덕하공영차고지(기점)"
       },
       {
@@ -69,8 +70,8 @@
         "brtNo": "513",
         "state": "approaching",
         "operating": true,
-        "remainSec": 227,
-        "remainStops": 2,
+        "remainSec": 3653,
+        "remainStops": 45,
         "positionKo": "덕하공영차고지(기점)"
       },
       {
@@ -112,8 +113,8 @@
         "brtNo": "513",
         "state": "approaching",
         "operating": true,
-        "remainSec": 37,
-        "remainStops": 0,
+        "remainSec": 3463,
+        "remainStops": 43,
         "positionKo": "덕하공영차고지(기점)"
       },
       {
@@ -165,8 +166,8 @@
         "brtNo": "513",
         "state": "approaching",
         "operating": true,
-        "remainSec": 109,
-        "remainStops": 2,
+        "remainSec": 3521,
+        "remainStops": 44,
         "positionKo": "덕하공영차고지(기점)"
       },
       {
