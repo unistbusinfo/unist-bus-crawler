@@ -16,7 +16,9 @@
  *    폴백 스냅샷의 기점 노선은 클라이언트가 시간표로 폴백한다. 결과에 source: "tago" 표기.
  * 5. 정류장 단위 결함 격리 (005 T1) — 1정류장 실패는 그 슬롯을 공란으로 두고 계속 수집해
  *    partialStops에 기록한다. ITS 경로 전체 실패 시에만 TAGO 폴백하고, TAGO 경로 전체
- *    실패는 런 실패로 커밋을 생략한다 (005 T2 — 빈 스냅샷 커밋 금지).
+ *    실패는 커밋을 생략한다 (005 T2 — 빈 스냅샷 커밋 금지). 단, 그것이 외부 API 일시
+ *    장애면 exit 2 — 워크플로우가 런 실패(이메일 알림)로 승격하지 않고 다음 dispatch가
+ *    재시도한다. exit 코드 규약: 0 성공, 1 설정·검증·버그 오류, 2 외부 소스 일시 장애.
  *
  * 데이터 규칙 출처: unistbusinfo.github.io 리포 specs/changes/001--initial-implementation/data/its-api-notes.md
  * - 도착 예측: routeStationService.getRouteStationList, record.bnodeId = 정류장 서비스 ID
@@ -308,6 +310,11 @@ export function buildLiveSnapshot(fetchedAt, source, arrivals, partialStops) {
   return live;
 }
 
+/** 외부 데이터 소스(ITS·TAGO) 일시 장애 — exit 2로 종료된다. 워크플로우가 런 실패로
+ *  승격하지 않고 다음 dispatch(5분)가 재시도한다. 설정 오류(API 키 미설정)·자가 검증
+ *  실패는 재시도해도 같은 결과이므로 분류하지 않는다 — 런 실패로 알린다. */
+export class TransientSourceError extends Error {}
+
 /** ITS 경로 — 6정류장 순회 수집. 부분 실패는 공란 슬롯으로 흡수, 전 정류장 실패만 예외 */
 async function collectFromIts() {
   const { arrivals, okStops, failedStops } = await collectPerStop(
@@ -318,19 +325,24 @@ async function collectFromIts() {
     },
     { deadlineMs: PATH_DEADLINE_MS },
   );
-  if (okStops.length === 0) throw new Error("ITS 전 정류장 수집 실패");
+  if (okStops.length === 0) throw new TransientSourceError("ITS 전 정류장 수집 실패");
   return { arrivals, failedStops };
 }
 
 /** TAGO 경로 — ITS 전체 실패 시 폴백 (bopStat 부재: 기점 노선은 클라이언트가 시간표 폴백).
  *  전 정류장 실패는 예외 → 런 실패, 커밋 생략 (005 T2 — 빈 스냅샷 커밋 금지) */
 async function collectFromTago() {
+  // 키 미설정은 일시 장애가 아니라 설정 오류 — 재시도해도 5분마다 같은 결과다.
+  // TransientSourceError로 분류하지 않아 런 실패(exit 1)로 알린다.
+  if (!process.env.TAGO_API_KEY) throw new Error("TAGO_API_KEY 미설정 — 폴백 불가");
   const { arrivals, okStops, failedStops } = await collectPerStop(
     STOPS,
     async (serviceId, ctx) => tagoNormalizeStop(await fetchTagoArrivals(serviceId, ctx.shouldStop)),
     { deadlineMs: PATH_DEADLINE_MS },
   );
-  if (okStops.length === 0) throw new Error("TAGO 전 정류장 수집 실패 — 빈 스냅샷 커밋 금지 (005 T2)");
+  if (okStops.length === 0) {
+    throw new TransientSourceError("TAGO 전 정류장 수집 실패 — 빈 스냅샷 커밋 금지 (005 T2)");
+  }
   return { arrivals, failedStops };
 }
 
@@ -391,6 +403,8 @@ if (isEntrypoint) {
   main().catch((error) => {
     console.error("✗ crawl-live 실패:", error instanceof Error ? error.message : error);
     if (error instanceof Error && error.stack) console.error(error.stack);
-    process.exit(1);
+    // exit 2 = 외부 소스 일시 장애 — 워크플로우가 런 실패(이메일 알림)로 승격하지 않는다.
+    // exit 1 = 설정·검증·버그 오류 — 런 실패 유지.
+    process.exit(error instanceof TransientSourceError ? 2 : 1);
   });
 }

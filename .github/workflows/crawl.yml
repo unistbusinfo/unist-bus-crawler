@@ -23,13 +23,26 @@ jobs:
         with:
           node-version: 22
       # pnpm install 없이 의존성 없는 Node 스크립트만 실행 — 실행 시간 최소화
+      # exit 규약 (crawl-live.mjs): 0 성공·운행시간 외, 1 설정·검증·버그 오류,
+      # 2 외부 API 일시 장애 — 런 실패로 승격하지 않는다 (이메일 알림 홍수 방지.
+      # 직전 스냅샷이 유지되며 다음 dispatch가 5분 뒤 재시도한다)
       - name: ITS 도착예측 수집 (운행시간 외 스킵·TAGO 폴백)
         id: crawl
         env:
           TAGO_API_KEY: ${{ secrets.TAGO_API_KEY }}
         run: |
-          out=$(node crawl-live.mjs /tmp/live.json) || exit 1
+          set +e
+          out=$(node crawl-live.mjs /tmp/live.json)
+          code=$?
+          set -e
           echo "$out"
+          if [ "$code" -eq 2 ]; then
+            echo "::warning::외부 API 일시 장애 (ITS·TAGO 모두 실패) — 이번 주기 커밋 생략, 다음 주기 재시도"
+            exit 0
+          fi
+          if [ "$code" -ne 0 ]; then
+            exit "$code"
+          fi
           if echo "$out" | grep -q "운행시간 외"; then
             echo "skipped=true" >> "$GITHUB_OUTPUT"
           else

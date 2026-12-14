@@ -177,3 +177,21 @@ test("collectPerStop — fetchOne에 shouldStop 컨텍스트를 전달해 재시
   assert.equal(typeof seen.shouldStop, "function");
   assert.equal(seen.shouldStop(), false); // 마감 전
 });
+
+// ── 일시 장애 분류 — 외부 API 실패는 런 실패(이메일)로 승격하지 않는다 ────
+// exit 규약: 0 성공, 1 설정·검증·버그 오류, 2 TransientSourceError (워크플로우가
+// warning으로 흡수하고 다음 dispatch가 재시도한다)
+
+test("TransientSourceError — Error 하위 클래스로 export된다", async () => {
+  const { TransientSourceError } = await import("../crawl-live.mjs");
+  const error = new TransientSourceError("TAGO 전 정류장 수집 실패");
+  assert.ok(error instanceof Error);
+  assert.ok(error instanceof TransientSourceError);
+  assert.equal(error.message, "TAGO 전 정류장 수집 실패");
+});
+
+test("일반 오류는 TransientSourceError로 분류되지 않는다 — 설정·검증 오류는 런 실패 유지", async () => {
+  const { TransientSourceError } = await import("../crawl-live.mjs");
+  const configError = new Error("TAGO_API_KEY 미설정 — 폴백 불가");
+  assert.ok(!(configError instanceof TransientSourceError));
+});
