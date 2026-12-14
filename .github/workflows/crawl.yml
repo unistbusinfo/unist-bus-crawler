@@ -53,6 +53,10 @@ jobs:
           fi
       # 결과를 main 브랜치에 커밋 → crawler 리포 Pages가 latest.json을 서빙한다
       # (raw.githubusercontent는 브랜치 404 캐시 문제로 폐기 — 002 C8의 커밋 누적 허용)
+      # push 레이스 흡수 (012 후속 — 05:00Z·11:35Z 실측): 수동 push가 런 도중에
+      # 들어오면 non-fast-forward로 런 실패(이메일)가 나왔다. 매 시도마다 원격 head에
+      # 재고정하고 스냅샷을 다시 커밋해 3회까지 재시도한다 — 레이스는 조용히 흡수되고
+      # 권한·네트워크 오류는 런 실패로 유지된다.
       - name: live/latest.json 커밋 (main)
         if: steps.crawl.outputs.skipped != 'true'
         run: |
@@ -60,7 +64,18 @@ jobs:
           git config user.name "unistbusinfo-bot"
           git config user.email "actions@users.noreply.github.com"
           mkdir -p live
-          cp /tmp/live.json live/latest.json
-          git add live/latest.json
-          git commit -m "snapshot: $(TZ=Asia/Seoul date '+%F %T %Z')"
-          git push origin main
+          ok=0
+          for attempt in 1 2 3; do
+            git fetch origin main
+            git reset --hard origin/main
+            cp /tmp/live.json live/latest.json
+            git add live/latest.json
+            git commit -m "snapshot: $(TZ=Asia/Seoul date '+%F %T %Z')"
+            if git push origin main; then ok=1; break; fi
+            echo "push 레이스 (시도 $attempt/3) — 원격 head 재고정 후 재시도"
+            sleep 5
+          done
+          if [ "$ok" -ne 1 ]; then
+            echo "::error::스냅샷 push 3회 실패 — 권한·네트워크 확인 필요"
+            exit 1
+          fi
