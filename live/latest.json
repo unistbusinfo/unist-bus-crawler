@@ -1,37 +1,18 @@
 {
-  "fetchedAt": "2026-12-15T09:37:14.686+09:00",
+  "fetchedAt": "2026-12-15T09:42:10.849+09:00",
   "source": "its",
   "arrivals": {
     "40229": [],
     "40230": [],
     "40231": [],
-    "40232": [
-      {
-        "routeId": "196000421",
-        "brtNo": "513",
-        "state": "approaching",
-        "operating": true,
-        "remainSec": 1471,
-        "remainStops": 20,
-        "positionKo": "덕하공영차고지(기점)"
-      },
-      {
-        "routeId": "196000422",
-        "brtNo": "513",
-        "state": "approaching",
-        "operating": true,
-        "remainSec": 2100,
-        "remainStops": 26,
-        "positionKo": "삼남신화(기점)"
-      }
-    ],
+    "40232": [],
     "40233": [
       {
         "routeId": "195000178",
         "brtNo": "713",
         "state": "origin-wait",
         "operating": true,
-        "originDeparture": "0940",
+        "originDeparture": "1010",
         "positionKo": "울산과학기술원(기점)"
       },
       {
@@ -39,7 +20,7 @@
         "brtNo": "743",
         "state": "origin-wait",
         "operating": true,
-        "originDeparture": "0935",
+        "originDeparture": "1010",
         "positionKo": "울산과학기술원(기점)"
       },
       {
@@ -47,7 +28,7 @@
         "brtNo": "753",
         "state": "origin-wait",
         "operating": true,
-        "originDeparture": "0935",
+        "originDeparture": "0950",
         "positionKo": "울산과학기술원(기점)"
       },
       {
@@ -65,8 +46,8 @@
         "brtNo": "513",
         "state": "approaching",
         "operating": true,
-        "remainSec": 1529,
-        "remainStops": 21,
+        "remainSec": 1222,
+        "remainStops": 17,
         "positionKo": "덕하공영차고지(기점)"
       },
       {
@@ -74,13 +55,14 @@
         "brtNo": "513",
         "state": "approaching",
         "operating": true,
-        "remainSec": 2184,
-        "remainStops": 28,
+        "remainSec": 1815,
+        "remainStops": 24,
         "positionKo": "삼남신화(기점)"
       }
     ]
   },
   "partialStops": [
+    "40232",
     "40231",
     "40230",
     "40229"
