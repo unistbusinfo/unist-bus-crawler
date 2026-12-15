@@ -1,6 +1,6 @@
 {
-  "fetchedAt": "2026-12-15T22:52:00.529+09:00",
-  "source": "tago",
+  "fetchedAt": "2026-12-15T22:55:28.558+09:00",
+  "source": "its",
   "arrivals": {
     "40229": [
       {
@@ -8,26 +8,47 @@
         "brtNo": "513",
         "state": "approaching",
         "operating": true,
-        "remainSec": 372,
-        "remainStops": 6
+        "remainSec": 39,
+        "remainStops": 1,
+        "positionKo": "덕하공영차고지(기점)"
       },
       {
         "routeId": "196000422",
         "brtNo": "513",
-        "state": "approaching",
-        "operating": true,
-        "remainSec": 184,
-        "remainStops": 2
+        "state": "end-of-service",
+        "operating": false
+      },
+      {
+        "routeId": "195000178",
+        "brtNo": "713",
+        "state": "end-of-service",
+        "operating": false
+      },
+      {
+        "routeId": "195000216",
+        "brtNo": "743",
+        "state": "end-of-service",
+        "operating": false
+      },
+      {
+        "routeId": "195000222",
+        "brtNo": "753",
+        "state": "end-of-service",
+        "operating": false
       }
     ],
     "40230": [
       {
         "routeId": "196000421",
         "brtNo": "513",
-        "state": "approaching",
-        "operating": true,
-        "remainSec": 134,
-        "remainStops": 2
+        "state": "end-of-service",
+        "operating": false
+      },
+      {
+        "routeId": "196000422",
+        "brtNo": "513",
+        "state": "end-of-service",
+        "operating": false
       }
     ],
     "40231": [
@@ -36,45 +57,87 @@
         "brtNo": "513",
         "state": "approaching",
         "operating": true,
-        "remainSec": 307,
-        "remainStops": 5
+        "remainSec": 3,
+        "remainStops": 0,
+        "positionKo": "덕하공영차고지(기점)"
       },
       {
         "routeId": "196000422",
         "brtNo": "513",
-        "state": "approaching",
-        "operating": true,
-        "remainSec": 119,
-        "remainStops": 1
+        "state": "end-of-service",
+        "operating": false
+      },
+      {
+        "routeId": "195000178",
+        "brtNo": "713",
+        "state": "end-of-service",
+        "operating": false
+      },
+      {
+        "routeId": "195000216",
+        "brtNo": "743",
+        "state": "end-of-service",
+        "operating": false
+      },
+      {
+        "routeId": "195000222",
+        "brtNo": "753",
+        "state": "end-of-service",
+        "operating": false
       }
     ],
     "40232": [
       {
         "routeId": "196000421",
         "brtNo": "513",
-        "state": "approaching",
-        "operating": true,
-        "remainSec": 177,
-        "remainStops": 3
-      }
-    ],
-    "40233": [],
-    "40234": [
-      {
-        "routeId": "196000421",
-        "brtNo": "513",
-        "state": "approaching",
-        "operating": true,
-        "remainSec": 231,
-        "remainStops": 4
+        "state": "end-of-service",
+        "operating": false
       },
       {
         "routeId": "196000422",
         "brtNo": "513",
-        "state": "approaching",
-        "operating": true,
-        "remainSec": 43,
-        "remainStops": 0
+        "state": "end-of-service",
+        "operating": false
+      }
+    ],
+    "40233": [
+      {
+        "routeId": "195000178",
+        "brtNo": "713",
+        "state": "end-of-service",
+        "operating": false
+      },
+      {
+        "routeId": "195000216",
+        "brtNo": "743",
+        "state": "end-of-service",
+        "operating": false
+      },
+      {
+        "routeId": "195000222",
+        "brtNo": "753",
+        "state": "end-of-service",
+        "operating": false
+      },
+      {
+        "routeId": "194000107",
+        "brtNo": "1115",
+        "state": "end-of-service",
+        "operating": false
+      }
+    ],
+    "40234": [
+      {
+        "routeId": "196000421",
+        "brtNo": "513",
+        "state": "end-of-service",
+        "operating": false
+      },
+      {
+        "routeId": "196000422",
+        "brtNo": "513",
+        "state": "end-of-service",
+        "operating": false
       }
     ]
   }
