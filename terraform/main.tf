@@ -4,6 +4,8 @@
 #   (crawl-live.mjs가 ITS 차단 시 이 키로 폴백 수집)
 # - Cloud Scheduler 잡 → 5분 주기 repository_dispatch(crawl) 발행
 #   (GitHub schedule은 신규 리포 등록 지연·부하 시 드롭 실측 — upptime 글 참조)
+#   (2026-12: solti-487108 프로젝트 삭제로 hghwang 프로젝트로 이전. 리포명도
+#    unist-bus-513-crawler → unist-bus-crawler로 변경 반영)
 #
 # 사용법:
 #   terraform init && terraform apply
@@ -49,7 +51,7 @@ variable "github_token" {
 variable "gcp_project" {
   description = "Cloud Scheduler가 속한 GCP 프로젝트"
   type        = string
-  default     = "solti-487108"
+  default     = "hghwang"
 }
 
 variable "gcp_region" {
@@ -59,7 +61,7 @@ variable "gcp_region" {
 }
 
 resource "github_actions_secret" "tago_api_key" {
-  repository      = "unist-bus-513-crawler"
+  repository      = "unist-bus-crawler"
   secret_name     = "TAGO_API_KEY"
   plaintext_value = var.tago_api_key
 }
@@ -67,7 +69,7 @@ resource "github_actions_secret" "tago_api_key" {
 # 5분 주기 repository_dispatch 발행 — GitHub schedule의 지연·드롭 우회용
 resource "google_cloud_scheduler_job" "crawl_live_dispatch" {
   name             = "crawl-live-dispatch"
-  description      = "unist-bus-513-crawler 크롤 유발 — 5분 주기 repository_dispatch"
+  description      = "unist-bus-crawler 크롤 유발 — 5분 주기 repository_dispatch"
   schedule         = "*/5 * * * *"
   time_zone        = "Asia/Seoul"
   attempt_deadline = "60s"
@@ -78,7 +80,7 @@ resource "google_cloud_scheduler_job" "crawl_live_dispatch" {
 
   http_target {
     http_method = "POST"
-    uri         = "https://api.github.com/repos/unistbusinfo/unist-bus-513-crawler/dispatches"
+    uri         = "https://api.github.com/repos/unistbusinfo/unist-bus-crawler/dispatches"
     body        = base64encode(jsonencode({ event_type = "crawl" }))
 
     headers = {
