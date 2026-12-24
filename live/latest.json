@@ -1,62 +1,53 @@
 {
-  "fetchedAt": "2026-12-24T09:57:57.756+09:00",
+  "fetchedAt": "2026-12-24T10:03:02.939+09:00",
   "source": "tago",
   "arrivals": {
     "40229": [
       {
+        "routeId": "195000216",
+        "brtNo": "743",
+        "state": "approaching",
+        "operating": true,
+        "remainSec": 93,
+        "remainStops": 1
+      },
+      {
         "routeId": "196000421",
         "brtNo": "513",
         "state": "approaching",
         "operating": true,
-        "remainSec": 509,
+        "remainSec": 242,
+        "remainStops": 3
+      },
+      {
+        "routeId": "196000422",
+        "brtNo": "513",
+        "state": "approaching",
+        "operating": true,
+        "remainSec": 568,
         "remainStops": 8
-      },
-      {
-        "routeId": "196000422",
-        "brtNo": "513",
-        "state": "approaching",
-        "operating": true,
-        "remainSec": 951,
-        "remainStops": 13
       }
     ],
-    "40230": [
+    "40230": [],
+    "40231": [
       {
         "routeId": "196000421",
         "brtNo": "513",
         "state": "approaching",
         "operating": true,
-        "remainSec": 271,
-        "remainStops": 4
+        "remainSec": 448,
+        "remainStops": 7
       },
       {
         "routeId": "196000422",
         "brtNo": "513",
         "state": "approaching",
         "operating": true,
-        "remainSec": 712,
-        "remainStops": 9
+        "remainSec": 890,
+        "remainStops": 12
       }
     ],
-    "40231": [],
-    "40232": [
-      {
-        "routeId": "196000421",
-        "brtNo": "513",
-        "state": "approaching",
-        "operating": true,
-        "remainSec": 314,
-        "remainStops": 5
-      },
-      {
-        "routeId": "196000422",
-        "brtNo": "513",
-        "state": "approaching",
-        "operating": true,
-        "remainSec": 756,
-        "remainStops": 10
-      }
-    ],
+    "40232": [],
     "40233": [],
     "40234": [
       {
@@ -78,6 +69,7 @@
     ]
   },
   "partialStops": [
-    "40231"
+    "40232",
+    "40230"
   ]
 }
