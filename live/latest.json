@@ -1,39 +1,8 @@
 {
-  "fetchedAt": "2026-12-25T23:05:31.256+09:00",
+  "fetchedAt": "2026-12-25T23:11:53.689+09:00",
   "source": "its",
   "arrivals": {
-    "40229": [
-      {
-        "routeId": "196000421",
-        "brtNo": "513",
-        "state": "end-of-service",
-        "operating": false
-      },
-      {
-        "routeId": "196000422",
-        "brtNo": "513",
-        "state": "end-of-service",
-        "operating": false
-      },
-      {
-        "routeId": "195000178",
-        "brtNo": "713",
-        "state": "end-of-service",
-        "operating": false
-      },
-      {
-        "routeId": "195000216",
-        "brtNo": "743",
-        "state": "end-of-service",
-        "operating": false
-      },
-      {
-        "routeId": "195000222",
-        "brtNo": "753",
-        "state": "end-of-service",
-        "operating": false
-      }
-    ],
+    "40229": [],
     "40230": [
       {
         "routeId": "196000421",
@@ -134,5 +103,8 @@
         "operating": false
       }
     ]
-  }
+  },
+  "partialStops": [
+    "40229"
+  ]
 }
