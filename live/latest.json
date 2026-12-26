@@ -1,42 +1,26 @@
 {
-  "fetchedAt": "2026-12-26T21:17:26.048+09:00",
+  "fetchedAt": "2026-12-26T21:22:25.636+09:00",
   "source": "tago",
   "arrivals": {
-    "40229": [
+    "40229": [],
+    "40230": [
       {
         "routeId": "196000421",
         "brtNo": "513",
         "state": "approaching",
         "operating": true,
-        "remainSec": 60,
-        "remainStops": 1
-      },
-      {
-        "routeId": "196000422",
-        "brtNo": "513",
-        "state": "approaching",
-        "operating": true,
-        "remainSec": 282,
-        "remainStops": 4
+        "remainSec": 3220,
+        "remainStops": 42
       }
     ],
-    "40230": [],
     "40231": [
       {
         "routeId": "196000421",
         "brtNo": "513",
         "state": "approaching",
         "operating": true,
-        "remainSec": 328,
-        "remainStops": 5
-      },
-      {
-        "routeId": "196000422",
-        "brtNo": "513",
-        "state": "approaching",
-        "operating": true,
-        "remainSec": 459,
-        "remainStops": 7
+        "remainSec": 3397,
+        "remainStops": 45
       }
     ],
     "40232": [
@@ -45,16 +29,8 @@
         "brtNo": "513",
         "state": "approaching",
         "operating": true,
-        "remainSec": 182,
-        "remainStops": 3
-      },
-      {
-        "routeId": "196000422",
-        "brtNo": "513",
-        "state": "approaching",
-        "operating": true,
-        "remainSec": 313,
-        "remainStops": 5
+        "remainSec": 3263,
+        "remainStops": 43
       }
     ],
     "40233": [],
@@ -64,20 +40,12 @@
         "brtNo": "513",
         "state": "approaching",
         "operating": true,
-        "remainSec": 235,
-        "remainStops": 4
-      },
-      {
-        "routeId": "196000422",
-        "brtNo": "513",
-        "state": "approaching",
-        "operating": true,
-        "remainSec": 366,
-        "remainStops": 6
+        "remainSec": 3316,
+        "remainStops": 44
       }
     ]
   },
   "partialStops": [
-    "40230"
+    "40229"
   ]
 }
