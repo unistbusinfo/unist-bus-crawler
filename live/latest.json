@@ -1,14 +1,14 @@
 {
-  "fetchedAt": "2026-12-28T18:47:45.928+09:00",
+  "fetchedAt": "2026-12-28T18:52:36.711+09:00",
   "source": "tago",
   "arrivals": {
     "40229": [
       {
-        "routeId": "195000178",
-        "brtNo": "713",
+        "routeId": "195000222",
+        "brtNo": "753",
         "state": "approaching",
         "operating": true,
-        "remainSec": 95,
+        "remainSec": 97,
         "remainStops": 1
       },
       {
@@ -16,16 +16,16 @@
         "brtNo": "513",
         "state": "approaching",
         "operating": true,
-        "remainSec": 4345,
-        "remainStops": 42
+        "remainSec": 3454,
+        "remainStops": 38
       },
       {
         "routeId": "196000422",
         "brtNo": "513",
         "state": "approaching",
         "operating": true,
-        "remainSec": 471,
-        "remainStops": 6
+        "remainSec": 74,
+        "remainStops": 1
       }
     ],
     "40230": [
@@ -34,19 +34,44 @@
         "brtNo": "513",
         "state": "approaching",
         "operating": true,
-        "remainSec": 4083,
-        "remainStops": 38
+        "remainSec": 3194,
+        "remainStops": 34
       },
       {
         "routeId": "196000422",
         "brtNo": "513",
         "state": "approaching",
         "operating": true,
-        "remainSec": 204,
-        "remainStops": 2
+        "remainSec": 2386,
+        "remainStops": 31
       }
     ],
-    "40231": [],
+    "40231": [
+      {
+        "routeId": "195000222",
+        "brtNo": "753",
+        "state": "approaching",
+        "operating": true,
+        "remainSec": 45,
+        "remainStops": 0
+      },
+      {
+        "routeId": "196000421",
+        "brtNo": "513",
+        "state": "approaching",
+        "operating": true,
+        "remainSec": 3381,
+        "remainStops": 37
+      },
+      {
+        "routeId": "196000422",
+        "brtNo": "513",
+        "state": "approaching",
+        "operating": true,
+        "remainSec": 42,
+        "remainStops": 0
+      }
+    ],
     "40232": [
       {
         "routeId": "196000421",
@@ -84,8 +109,5 @@
         "remainStops": 4
       }
     ]
-  },
-  "partialStops": [
-    "40231"
-  ]
+  }
 }
