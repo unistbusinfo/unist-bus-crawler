@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-30T14:48:23.539+09:00",
+  "fetchedAt": "2026-12-30T14:57:29.713+09:00",
   "source": "tago",
   "arrivals": {
     "40229": [
@@ -8,16 +8,16 @@
         "brtNo": "513",
         "state": "approaching",
         "operating": true,
-        "remainSec": 654,
-        "remainStops": 9
+        "remainSec": 36,
+        "remainStops": 0
       },
       {
         "routeId": "196000422",
         "brtNo": "513",
         "state": "approaching",
         "operating": true,
-        "remainSec": 1308,
-        "remainStops": 15
+        "remainSec": 479,
+        "remainStops": 6
       }
     ],
     "40230": [
@@ -26,26 +26,58 @@
         "brtNo": "513",
         "state": "approaching",
         "operating": true,
-        "remainSec": 418,
-        "remainStops": 5
+        "remainSec": 1587,
+        "remainStops": 20
       },
       {
         "routeId": "196000422",
         "brtNo": "513",
         "state": "approaching",
         "operating": true,
-        "remainSec": 1070,
-        "remainStops": 11
+        "remainSec": 224,
+        "remainStops": 2
       }
     ],
     "40231": [],
-    "40232": [],
+    "40232": [
+      {
+        "routeId": "196000421",
+        "brtNo": "513",
+        "state": "approaching",
+        "operating": true,
+        "remainSec": 1639,
+        "remainStops": 21
+      },
+      {
+        "routeId": "196000422",
+        "brtNo": "513",
+        "state": "approaching",
+        "operating": true,
+        "remainSec": 278,
+        "remainStops": 3
+      }
+    ],
     "40233": [],
-    "40234": []
+    "40234": [
+      {
+        "routeId": "196000421",
+        "brtNo": "513",
+        "state": "approaching",
+        "operating": true,
+        "remainSec": 1695,
+        "remainStops": 22
+      },
+      {
+        "routeId": "196000422",
+        "brtNo": "513",
+        "state": "approaching",
+        "operating": true,
+        "remainSec": 334,
+        "remainStops": 4
+      }
+    ]
   },
   "partialStops": [
-    "40234",
-    "40232",
     "40231"
   ]
 }
