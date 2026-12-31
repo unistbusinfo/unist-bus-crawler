@@ -1,15 +1,14 @@
 {
-  "fetchedAt": "2026-12-31T19:27:27.963+09:00",
+  "fetchedAt": "2026-12-31T19:32:31.742+09:00",
   "source": "tago",
   "arrivals": {
-    "40229": [],
-    "40230": [
+    "40229": [
       {
         "routeId": "196000421",
         "brtNo": "513",
         "state": "approaching",
         "operating": true,
-        "remainSec": 1089,
+        "remainSec": 1075,
         "remainStops": 14
       },
       {
@@ -17,44 +16,45 @@
         "brtNo": "513",
         "state": "approaching",
         "operating": true,
-        "remainSec": 207,
+        "remainSec": 186,
         "remainStops": 2
       }
     ],
-    "40231": [
+    "40230": [
       {
         "routeId": "196000421",
         "brtNo": "513",
         "state": "approaching",
         "operating": true,
-        "remainSec": 1270,
-        "remainStops": 17
+        "remainSec": 828,
+        "remainStops": 10
       },
       {
         "routeId": "196000422",
         "brtNo": "513",
         "state": "approaching",
         "operating": true,
-        "remainSec": 388,
-        "remainStops": 5
+        "remainSec": 2004,
+        "remainStops": 25
       }
     ],
+    "40231": [],
     "40232": [
       {
         "routeId": "196000421",
         "brtNo": "513",
         "state": "approaching",
         "operating": true,
-        "remainSec": 1133,
-        "remainStops": 15
+        "remainSec": 878,
+        "remainStops": 11
       },
       {
         "routeId": "196000422",
         "brtNo": "513",
         "state": "approaching",
         "operating": true,
-        "remainSec": 251,
-        "remainStops": 3
+        "remainSec": 2054,
+        "remainStops": 26
       }
     ],
     "40233": [],
@@ -64,20 +64,20 @@
         "brtNo": "513",
         "state": "approaching",
         "operating": true,
-        "remainSec": 1190,
-        "remainStops": 16
+        "remainSec": 935,
+        "remainStops": 12
       },
       {
         "routeId": "196000422",
         "brtNo": "513",
         "state": "approaching",
         "operating": true,
-        "remainSec": 308,
-        "remainStops": 4
+        "remainSec": 46,
+        "remainStops": 0
       }
     ]
   },
   "partialStops": [
-    "40229"
+    "40231"
   ]
 }
