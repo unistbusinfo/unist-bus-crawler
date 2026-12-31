@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-31T09:27:35.783+09:00",
+  "fetchedAt": "2026-12-31T09:32:05.627+09:00",
   "source": "tago",
   "arrivals": {
     "40229": [
@@ -26,26 +26,17 @@
         "brtNo": "513",
         "state": "approaching",
         "operating": true,
-        "remainSec": 2469,
-        "remainStops": 27
-      },
-      {
-        "routeId": "196000422",
-        "brtNo": "513",
-        "state": "approaching",
-        "operating": true,
-        "remainSec": 359,
-        "remainStops": 5
+        "remainSec": 2114,
+        "remainStops": 25
       }
     ],
-    "40231": [],
-    "40232": [
+    "40231": [
       {
         "routeId": "196000421",
         "brtNo": "513",
         "state": "approaching",
         "operating": true,
-        "remainSec": 2521,
+        "remainSec": 2303,
         "remainStops": 28
       },
       {
@@ -53,8 +44,26 @@
         "brtNo": "513",
         "state": "approaching",
         "operating": true,
-        "remainSec": 412,
-        "remainStops": 6
+        "remainSec": 183,
+        "remainStops": 2
+      }
+    ],
+    "40232": [
+      {
+        "routeId": "196000421",
+        "brtNo": "513",
+        "state": "approaching",
+        "operating": true,
+        "remainSec": 2162,
+        "remainStops": 26
+      },
+      {
+        "routeId": "196000422",
+        "brtNo": "513",
+        "state": "approaching",
+        "operating": true,
+        "remainSec": 42,
+        "remainStops": 0
       }
     ],
     "40233": [],
@@ -64,20 +73,17 @@
         "brtNo": "513",
         "state": "approaching",
         "operating": true,
-        "remainSec": 2578,
-        "remainStops": 29
+        "remainSec": 2219,
+        "remainStops": 27
       },
       {
         "routeId": "196000422",
         "brtNo": "513",
         "state": "approaching",
         "operating": true,
-        "remainSec": 469,
-        "remainStops": 7
+        "remainSec": 99,
+        "remainStops": 1
       }
     ]
-  },
-  "partialStops": [
-    "40231"
-  ]
+  }
 }
