@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2027-01-02T08:41:55.700+09:00",
+  "fetchedAt": "2027-01-02T08:52:22.256+09:00",
   "source": "tago",
   "arrivals": {
     "40229": [
@@ -8,25 +8,7 @@
         "brtNo": "513",
         "state": "approaching",
         "operating": true,
-        "remainSec": 2529,
-        "remainStops": 31
-      },
-      {
-        "routeId": "196000422",
-        "brtNo": "513",
-        "state": "approaching",
-        "operating": true,
-        "remainSec": 1211,
-        "remainStops": 15
-      }
-    ],
-    "40230": [
-      {
-        "routeId": "196000421",
-        "brtNo": "513",
-        "state": "approaching",
-        "operating": true,
-        "remainSec": 2294,
+        "remainSec": 2033,
         "remainStops": 27
       },
       {
@@ -34,26 +16,27 @@
         "brtNo": "513",
         "state": "approaching",
         "operating": true,
-        "remainSec": 975,
-        "remainStops": 11
+        "remainSec": 561,
+        "remainStops": 9
       }
     ],
+    "40230": [],
     "40231": [
       {
         "routeId": "196000421",
         "brtNo": "513",
         "state": "approaching",
         "operating": true,
-        "remainSec": 2471,
-        "remainStops": 30
+        "remainSec": 1969,
+        "remainStops": 26
       },
       {
         "routeId": "196000422",
         "brtNo": "513",
         "state": "approaching",
         "operating": true,
-        "remainSec": 1153,
-        "remainStops": 14
+        "remainSec": 497,
+        "remainStops": 8
       }
     ],
     "40232": [
@@ -62,16 +45,16 @@
         "brtNo": "513",
         "state": "approaching",
         "operating": true,
-        "remainSec": 2340,
-        "remainStops": 28
+        "remainSec": 1838,
+        "remainStops": 24
       },
       {
         "routeId": "196000422",
         "brtNo": "513",
         "state": "approaching",
         "operating": true,
-        "remainSec": 1022,
-        "remainStops": 12
+        "remainSec": 366,
+        "remainStops": 6
       }
     ],
     "40233": [],
@@ -81,17 +64,20 @@
         "brtNo": "513",
         "state": "approaching",
         "operating": true,
-        "remainSec": 2396,
-        "remainStops": 29
+        "remainSec": 1894,
+        "remainStops": 25
       },
       {
         "routeId": "196000422",
         "brtNo": "513",
         "state": "approaching",
         "operating": true,
-        "remainSec": 1078,
-        "remainStops": 13
+        "remainSec": 422,
+        "remainStops": 7
       }
     ]
-  }
+  },
+  "partialStops": [
+    "40230"
+  ]
 }
