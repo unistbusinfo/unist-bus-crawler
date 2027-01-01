@@ -1,11 +1,30 @@
 {
-  "fetchedAt": "2027-01-01T19:57:25.244+09:00",
+  "fetchedAt": "2027-01-01T20:02:15.918+09:00",
   "source": "its",
   "arrivals": {
     "40229": [],
     "40230": [],
     "40231": [],
-    "40232": [],
+    "40232": [
+      {
+        "routeId": "196000421",
+        "brtNo": "513",
+        "state": "approaching",
+        "operating": true,
+        "remainSec": 1917,
+        "remainStops": 25,
+        "positionKo": "덕하공영차고지(기점)"
+      },
+      {
+        "routeId": "196000422",
+        "brtNo": "513",
+        "state": "approaching",
+        "operating": true,
+        "remainSec": 2367,
+        "remainStops": 31,
+        "positionKo": "삼남신화(기점)"
+      }
+    ],
     "40233": [
       {
         "routeId": "195000178",
@@ -54,8 +73,8 @@
         "brtNo": "513",
         "state": "approaching",
         "operating": true,
-        "remainSec": 2320,
-        "remainStops": 29,
+        "remainSec": 1995,
+        "remainStops": 26,
         "positionKo": "덕하공영차고지(기점)"
       },
       {
@@ -63,14 +82,13 @@
         "brtNo": "513",
         "state": "approaching",
         "operating": true,
-        "remainSec": 325,
-        "remainStops": 5,
+        "remainSec": 75,
+        "remainStops": 1,
         "positionKo": "삼남신화(기점)"
       }
     ]
   },
   "partialStops": [
-    "40232",
     "40231",
     "40230",
     "40229"
